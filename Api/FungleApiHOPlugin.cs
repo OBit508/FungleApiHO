@@ -1,12 +1,15 @@
 ﻿using AmongUs.Data;
 using AmongUs.GameOptions;
 using AmongUs.InnerNet.GameDataMessages;
+using AsmResolver.PE.File;
 using BepInEx;
 using BepInEx.Unity.IL2CPP;
 using BepInEx.Unity.IL2CPP.Utils;
 using BepInEx.Unity.IL2CPP.Utils.Collections;
 using Cpp2IL.Core.Extensions;
 using FungleApiHO.Bots;
+using FungleApiHO.GameOptions;
+using FungleApiHO.GameOptions.Lobby;
 using FungleApiHO.Networking;
 using FungleApiHO.PluginLoading;
 using FungleApiHO.Utilities;
@@ -52,6 +55,8 @@ namespace FungleApiHO.Api
             ModPluginManager.AllPlugins.Add(plugin);
             ModPluginManager.AllAssemblies.Add(plugin.ModAssembly, plugin);
 
+            OptionManager.LobbyTabs[plugin] = new System.Collections.Generic.List<GameOptions.Lobby.LobbyTab>() { new VanillaSettingTab(plugin), new RoleTab(plugin) };
+
             ClassInjector.RegisterTypeInIl2Cpp<RpcStream.CustomRpcMessage>(new RegisterTypeOptions
             {
                 Interfaces = new Il2CppInterfaceCollection([typeof(IGameDataMessage)])
@@ -92,6 +97,7 @@ namespace FungleApiHO.Api
                 if (!Helpers.GameIsRunning)
                 {
                     Helpers.GameIsRunning = true;
+                    FungleAssets.LoadAll();
                 }
             }));
         }

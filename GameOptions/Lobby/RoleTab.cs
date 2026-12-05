@@ -141,5 +141,7 @@ namespace FungleApiHO.GameOptions.Lobby
         {
             throw new NotImplementedException();
         }
+        public RoleTab(ModPlugin modPlugin)
+            : base(modPlugin) { }
     }
 }

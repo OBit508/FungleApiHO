@@ -17,9 +17,9 @@ namespace FungleApiHO.Components
     public class PluginChanger : MonoBehaviour
     {
         public int CurrentIndex;
-        public Assembly CurrentPlugin;
-        public IEnumerable<Assembly> Plugins;
-        public Action<Assembly> OnChange;
+        public ModPlugin CurrentPlugin;
+        public List<ModPlugin> Plugins;
+        public Action<ModPlugin> OnChange;
         public TextMeshPro Text;
         public PassiveButton RightButton;
         public PassiveButton LeftButton;
@@ -28,20 +28,20 @@ namespace FungleApiHO.Components
             Text = GetComponentInChildren<TextMeshPro>();
             RightButton = GetComponentsInChildren<PassiveButton>()[0];
             LeftButton = GetComponentsInChildren<PassiveButton>()[1];
-            CurrentPlugin = FungleApiHOPlugin.Plugin.ModAssembly;
+            CurrentPlugin = FungleApiHOPlugin.Plugin;
 
             void up()
             {
-                if (Plugins.Count() <= 0) return;
+                if (Plugins.Count <= 0) return;
 
-                CurrentPlugin = Plugins.ElementAt(CurrentIndex);
-                Text.text = GetCurrentName() + GetSubText();
+                CurrentPlugin = Plugins[CurrentIndex];
+                Text.text = CurrentPlugin + GetSubText();
                 OnChange?.Invoke(CurrentPlugin);
             }
 
             RightButton.SetNewAction(new Action(delegate
             {
-                if ((CurrentIndex + 1) >= Plugins.Count())
+                if ((CurrentIndex + 1) >= Plugins.Count)
                 {
                     CurrentIndex = 0;
                 }
@@ -55,7 +55,7 @@ namespace FungleApiHO.Components
             {
                 if ((CurrentIndex - 1) <= -1)
                 {
-                    CurrentIndex = Plugins.Count() - 1;
+                    CurrentIndex = Plugins.Count - 1;
                 }
                 else
                 {
@@ -68,10 +68,9 @@ namespace FungleApiHO.Components
         {
             Text.text = "Vanilla" + GetSubText();
         }
-        public string GetCurrentName() => ModPluginManager.GetModPlugin(CurrentPlugin).FunglePlugin.ModName;
         public string GetSubText()
         {
-            return $"\n<size=40%>{Color.yellow.ToTextColor()}({CurrentIndex + 1}/{Plugins.Count()})</color></size>";
+            return $"\n<size=40%>{Color.yellow.ToTextColor()}({CurrentIndex + 1}/{ModPluginManager.AllPlugins.Count})</color></size>";
         }
     }
 }

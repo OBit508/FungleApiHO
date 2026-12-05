@@ -17,5 +17,10 @@ namespace FungleApiHO.GameOptions.Lobby
         public ModPlugin Plugin;
 
         public abstract void BuildEditTab(GameOptionsMenu gameOptionsMenu);
+
+        public LobbyTab(ModPlugin modPlugin)
+        {
+            Plugin = modPlugin;
+        }
     }
 }

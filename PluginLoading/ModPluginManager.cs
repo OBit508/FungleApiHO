@@ -3,9 +3,13 @@ using BepInEx.Unity.IL2CPP;
 using FungleApiHO.Attributes;
 using FungleApiHO.Bots.Patches;
 using FungleApiHO.Chat;
+using FungleApiHO.Components;
+using FungleApiHO.Roles;
+using FungleApiHO.Teams;
 using FungleApiHO.Utilities;
 using GameCore;
 using HarmonyLib;
+using Il2CppInterop.Runtime;
 using Il2CppInterop.Runtime.Injection;
 using System;
 using System.Collections.Generic;
@@ -102,6 +106,23 @@ namespace FungleApiHO.PluginLoading
             if (typeof(BaseChatCommand).IsAssignableFrom(type))
             {
                 ChatManager.RegisterCommand(type, plugin);
+                return;
+            }
+            else if (typeof(CustomRole).IsAssignableFrom(type))
+            {
+                CustomRoleManager.RegisterRole(type, plugin);
+                return;
+            }
+            else if (typeof(ModdedTeam).IsAssignableFrom(type))
+            {
+                ModdedTeamManager.RegisterTeam(type, plugin);
+                return;
+            }
+            else if (typeof(PlayerComponent).IsAssignableFrom(type))
+            {
+                registeredInIl2cpp = true;
+                ClassInjector.RegisterTypeInIl2Cpp(type);
+                GlobalPatches.PlayerControlPatchs.AllPlayerComponents.Add(Il2CppType.From(type));
                 return;
             }
         }

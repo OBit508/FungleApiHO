@@ -1,4 +1,5 @@
 ﻿using AmongUs.GameOptions;
+using FungleApiHO.Attributes;
 using FungleApiHO.GameOptions.Collections;
 using FungleApiHO.Teams;
 using System;
@@ -10,6 +11,7 @@ using UnityEngine;
 
 namespace FungleApiHO.Roles
 {
+    [FungleIgnore]
     public abstract class CustomRole
     {
         public abstract ModdedTeam Team { get; }

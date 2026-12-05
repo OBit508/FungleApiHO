@@ -14,11 +14,11 @@ namespace FungleApiHO.Api
     public static class FungleAssets
     {
         private static Transform Parent = new GameObject("Fungle Prefabs") { active = false }.DontDestroy().transform;
-        public static LateSprite Cog = new LateSprite("FungleAPI.Assets.FungleAssets.cog.png", 90);
-        public static LateSprite Empty = new LateSprite("FungleAPI.Assets.FungleAssets.empty.png", 100);
-        public static LateSprite NextButton = new LateSprite("FungleAPI.Assets.FungleAssets.nextButton.png", 100);
-        public static LateAudio HoverSound = new LateAudio("FungleAPI.Assets.FungleAssets.UI_Hover.wav");
-        public static LateAudio SelectSound = new LateAudio("FungleAPI.Assets.FungleAssets.UI_Select.wav");
+        public static LateSprite Cog = new LateSprite("FungleApiHO.Assets.FungleAssets.cog.png", 90);
+        public static LateSprite Empty = new LateSprite("FungleApiHO.Assets.FungleAssets.empty.png", 100);
+        public static LateSprite NextButton = new LateSprite("FungleApiHO.Assets.FungleAssets.nextButton.png", 100);
+        public static LateAudio HoverSound = new LateAudio("FungleApiHO.Assets.FungleAssets.UI_Hover.wav");
+        public static LateAudio SelectSound = new LateAudio("FungleApiHO.Assets.FungleAssets.UI_Select.wav");
 
         public static PluginChanger PluginChangerPrefab;
         public static ModsPage ModsPagePrefab;

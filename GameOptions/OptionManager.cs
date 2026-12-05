@@ -21,10 +21,7 @@ namespace FungleApiHO.GameOptions
         internal static uint __optionId = uint.MinValue;
         public static Dictionary<string, IModdedOption> AllOptions = new Dictionary<string, IModdedOption>();
 
-        public static Dictionary<string, List<LobbyTab>> LobbyTabs = new Dictionary<string, List<LobbyTab>>()
-        {
-            { "Vanilla", new List<LobbyTab>() { new VanillaSettingTab() } }
-        };
+        public static Dictionary<ModPlugin, List<LobbyTab>> LobbyTabs = new Dictionary<ModPlugin, List<LobbyTab>>();
 
         public static List<IModdedOption> GetAndInitializeModdedOptions(Type type, ModPlugin modPlugin)
         {

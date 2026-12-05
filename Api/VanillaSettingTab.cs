@@ -1,5 +1,6 @@
 ﻿using FungleApiHO.GameOptions;
 using FungleApiHO.GameOptions.Lobby;
+using FungleApiHO.PluginLoading;
 using FungleApiHO.Utilities;
 using GameCore;
 using System;
@@ -82,5 +83,7 @@ namespace FungleApiHO.Api
             gameOptionsMenu.scrollBar.ScrollToTop();
             gameOptionsMenu.scrollBar.SetYBoundsMax(-num - 1.65f);
         }
+        public VanillaSettingTab(ModPlugin modPlugin)
+            : base(modPlugin) { }
     }
 }

@@ -1,4 +1,5 @@
-﻿using FungleApiHO.Teams;
+﻿using FungleApiHO.Roles;
+using FungleApiHO.Teams;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,9 +10,13 @@ namespace FungleApiHO.Extensions
 {
     public static class PlayerControlExtensions
     {
+        public static CustomRole GetRole(this PlayerControl playerControl)
+        {
+            return playerControl.GetRoleHolder().Role;
+        }
         public static ModdedTeam GetTeam(this PlayerControl playerControl)
         {
-            return
+            return playerControl.GetRole().Team;
         }
     }
 }
