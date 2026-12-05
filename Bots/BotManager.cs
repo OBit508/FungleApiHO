@@ -11,6 +11,7 @@ namespace FungleApiHO.Bots
 {
     public static class BotManager
     {
+        public const string SystemBotName = "<color=#404040>◀System▶";
         public static PlayerBot SystemBot;
         public static bool IsBot(this NetworkedPlayerInfo networkedPlayerInfo) => networkedPlayerInfo.ClientId == AmongUsClient.Instance.HostId && networkedPlayerInfo.PlayerId != PlayerControl.LocalPlayer.PlayerId;
         public static PlayerBot CreateBot(string name = "Fungle Bot", Vector2? position = null, bool lobbySpawnAnim = false, Action<NetworkedPlayerInfo.PlayerOutfit> configureOutfit = null, Action<PlayerBot> onReady = null)
@@ -76,6 +77,7 @@ namespace FungleApiHO.Bots
         }
         public static void DestroyAllDisconnected()
         {
+            GameData.Instance.RemoveDisconnectedPlayers();
             AmongUsClient c = AmongUsClient.Instance;
             MessageWriter w = MessageWriter.Get(SendOption.Reliable);
             w.StartMessage(5); 

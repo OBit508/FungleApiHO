@@ -18,20 +18,5 @@ namespace FungleApiHO.Bots.Patches
 
             BotManager.DestroyAllDisconnected();
         }
-        [HarmonyPatch(nameof(IntroCutscene.ShowRole))]
-        [HarmonyPostfix]
-        public static void ShowRolePostfix(IntroCutscene __instance)
-        {
-            if (!AmongUsClient.Instance.AmHost) return;
-
-            BotManager.SystemBot = BotManager.CreateBot("<color=#404040>◀System▶", new UnityEngine.Vector2(50, 50), false, delegate (NetworkedPlayerInfo.PlayerOutfit playerOutfit)
-            {
-                playerOutfit.ColorId = 15;
-                playerOutfit.HatId = "hat_wallcap";
-                playerOutfit.SkinId = "skin_Wall";
-            });
-            BotManager.SystemBot.RemoveBeforeStart = true;
-            BotManager.SystemBot.RemoveBeforeMeeting = true;
-        }
     }
 }

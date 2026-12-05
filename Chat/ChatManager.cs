@@ -1,16 +1,22 @@
-﻿using FungleApiHO.Chat;
+﻿using AmongUs.InnerNet.GameDataMessages;
+using FungleApiHO.Bots;
+using FungleApiHO.Chat;
+using FungleApiHO.Networking;
 using FungleApiHO.PluginLoading;
+using FungleApiHO.Utilities;
+using Hazel;
 using Il2CppSystem.Runtime.Serialization.Formatters.Binary;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UnityEngine.UIElements;
 using xCloud;
 
 namespace FungleApiHO.Chat
 {
-    public static class ChatCommandManager
+    public static class ChatManager
     {
         public static Dictionary<string, BaseChatCommand> AllCommands = new Dictionary<string, BaseChatCommand>();
 
@@ -27,6 +33,38 @@ namespace FungleApiHO.Chat
             AllCommands.Add(baseChatCommand.CommandName, baseChatCommand);
 
             modPlugin.BasePlugin.Log.LogInfo($"Registered Chat Command {type.Name}");
+        }
+        public static void SendSystemMessage(PlayerControl pc, string message)
+        {
+            if (!AmongUsClient.Instance.AmHost) return;
+
+            if (BotManager.SystemBot != null && BotManager.SystemBot.IsReady)
+            {
+                if (pc.AmOwner)
+                {
+                    HudManager.Instance.Chat.AddChat(BotManager.SystemBot.Player, message, true);
+                    return;
+                }
+                MessageWriter messageWriter = AmongUsClient.Instance.StartRpcImmediately(BotManager.SystemBot.Player.NetId, 13, SendOption.Reliable, pc.OwnerId);
+                messageWriter.Write(message);
+                AmongUsClient.Instance.FinishRpcImmediately(messageWriter);
+            }
+            else
+            {
+                if (pc.AmOwner)
+                {
+                    string playerName = pc.Data.PlayerName;
+                    pc.Data.PlayerName = BotManager.SystemBotName;
+                    HudManager.Instance.Chat.AddChat(pc, message, true);
+                    pc.Data.PlayerName = playerName;
+                    return;
+                }
+                RpcStream rpcStream = new RpcStream();
+                rpcStream.AddMessage(new RpcSetNameMessage(pc.NetId, pc.Data.NetId, BotManager.SystemBotName).SafeCast<IGameDataMessage>());
+                rpcStream.AddMessage(new RpcSendChatMessage(pc.NetId, message).SafeCast<IGameDataMessage>());
+                rpcStream.AddMessage(new RpcSetNameMessage(pc.NetId, pc.Data.NetId, pc.Data.PlayerName).SafeCast<IGameDataMessage>());
+                rpcStream.SendMessages(pc.OwnerId);
+            }
         }
         public static string TryFindSomeCommand(string entry, bool useCmd, ref BaseChatCommand baseChatCommand)
         {

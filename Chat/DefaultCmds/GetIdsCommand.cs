@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FungleApiHO.Bots;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,9 +11,9 @@ namespace FungleApiHO.Chat.DefaultCmds
     internal class GetIdsCommand : BaseChatCommand
     {
         public override string CommandName => "id";
-        public override void ExecuteCommand(IEnumerable<string> args)
+        public override void ExecuteCommand(IEnumerable<string> args, PlayerControl pc)
         {
-            HudManager.Instance.Chat.AddChatWarning($"{Color.black.ToTextColor()}{string.Join("\n", PlayerControl.AllPlayerControls.ToArray().Select(p => $"{p.Data.PlayerName}: {p.PlayerId}"))}</color>");
+            ChatManager.SendSystemMessage(pc, $"{string.Join("\n", PlayerControl.AllPlayerControls.ToArray().Where(p => p.Data != null && !p.Data.IsBot()).Select(p => $"{p.Data.PlayerName}: {p.PlayerId}"))}");
         }
     }
 }

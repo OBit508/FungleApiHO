@@ -12,6 +12,6 @@ namespace FungleApiHO.Chat
     {
         public virtual string CommandName { get; }
         public virtual string[] Arguments { get; } = new string[0];
-        public virtual void ExecuteCommand(IEnumerable<string> args) { }
+        public virtual void ExecuteCommand(IEnumerable<string> args, PlayerControl pc) { }
     }
 }

@@ -24,11 +24,15 @@
     <Compile Include="Bots\Patches\MeetingHudPatch.cs" />
     <Compile Include="Bots\Patches\PlayerControlPatch.cs" />
     <Compile Include="Chat\BaseChatCommand.cs" />
-    <Compile Include="Chat\ChatCommandManager.cs" />
+    <Compile Include="Chat\ChatManager.cs" />
     <Compile Include="Chat\DefaultCmds\BanCommand.cs" />
     <Compile Include="Chat\DefaultCmds\CmdProxy.cs" />
+    <Compile Include="Chat\DefaultCmds\ColorCommand.cs" />
     <Compile Include="Chat\DefaultCmds\GetIdsCommand.cs" />
+    <Compile Include="Chat\DefaultCmds\HelpCommand.cs" />
     <Compile Include="Chat\DefaultCmds\KickCommand.cs" />
+    <Compile Include="Chat\DefaultCmds\ModsCommand.cs" />
+    <Compile Include="Chat\DefaultCmds\SpawnDummyCommand.cs" />
     <Compile Include="Chat\Patches\ChatControllerPatch.cs" />
     <Compile Include="Extensions\ColorExtensions.cs" />
     <Compile Include="Extensions\EnumerableExtensions.cs" />
@@ -39,6 +43,7 @@
     <Compile Include="Bots\Patches\IntroCutscenePatch.cs" />
     <Compile Include="Bots\PlayerBot.cs" />
     <Compile Include="GameOver\Patches\LogicGameFlowPatch.cs" />
+    <Compile Include="GlobalPatches\PlayerControlPatchs.cs" />
     <Compile Include="Lobby\LobbyManager.cs" />
     <Compile Include="Networking\ModdedProtocol.cs" />
     <Compile Include="Networking\RpcStream.cs" />

@@ -10,9 +10,15 @@ namespace FungleApiHO.Chat.DefaultCmds
     {
         public override string CommandName => "ban";
         public override string[] Arguments { get; } = new string[] { "id" };
-        public override void ExecuteCommand(IEnumerable<string> args)
+        public override void ExecuteCommand(IEnumerable<string> args, PlayerControl pc)
         {
             if (!AmongUsClient.Instance.AmHost) return;
+
+            if (!pc.AmOwner)
+            {
+                ChatManager.SendSystemMessage(pc, "Only the host can use this command.");
+                return;
+            }
 
             if (args.Count() == 1)
             {

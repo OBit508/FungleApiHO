@@ -20,7 +20,12 @@ namespace FungleApiHO.GameOver.Patches
             {
                 NetworkedPlayerInfo networkedPlayerInfo = GameData.Instance.AllPlayers[i];
 
-                if (!networkedPlayerInfo || networkedPlayerInfo.IsBot() && networkedPlayerInfo.Object != null && networkedPlayerInfo.Object.TryGetComponent(out PlayerBot playerBot) && !playerBot.KeepGameRunning) continue;
+                if (!networkedPlayerInfo) continue;
+
+                if (networkedPlayerInfo.IsBot())
+                {
+                    if (networkedPlayerInfo.Object == null || !networkedPlayerInfo.Object.TryGetComponent(out PlayerBot playerBot) || !playerBot.KeepGameRunning) continue;
+                }
 
                 if (!networkedPlayerInfo.Disconnected && !(networkedPlayerInfo.Role == null))
                 {

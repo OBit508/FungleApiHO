@@ -2,6 +2,7 @@
 using BepInEx.Unity.IL2CPP.Utils.Collections;
 using Hazel;
 using Il2CppInterop.Runtime;
+using InnerNet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,28 +23,49 @@ namespace FungleApiHO.Networking
         {
             reliableMessageQueue.Enqueue(CustomRpcMessage.CreateOne(netId, callId, write));
         }
-        public void SendMessages()
+        public void SendMessages(int targetClientId = -1)
         {
-            MessageWriter messageWriter = MessageWriter.Get(SendOption.Reliable);
-
-            messageWriter.StartMessage(5);
-            messageWriter.Write(AmongUsClient.Instance.GameId);
-
-            int num = 0;
-
-            while (num < AmongUsClient.Instance.GetMaxMessagePackingLimit() && reliableMessageQueue.Count > 0)
+            while (reliableMessageQueue.Count > 0)
             {
-                reliableMessageQueue.Peek().Serialize(messageWriter);
+                MessageWriter writer = MessageWriter.Get(SendOption.Reliable);
 
-                reliableMessageQueue.Dequeue();
-                num++;
+                if (targetClientId < 0)
+                {
+                    writer.StartMessage(Tags.GameData);
+                    writer.Write(AmongUsClient.Instance.GameId);
+                }
+                else
+                {
+                    writer.StartMessage(Tags.GameDataTo);
+                    writer.Write(AmongUsClient.Instance.GameId);
+                    writer.WritePacked(targetClientId);
+                }
+
+                int limit = AmongUsClient.Instance.GetMaxMessagePackingLimit();
+                int num = 0;
+
+                while (num < limit && reliableMessageQueue.Count > 0)
+                {
+                    int len = writer.Length;
+                    int pos = writer.Position;
+
+                    reliableMessageQueue.Peek().Serialize(writer);
+
+                    if (writer.Length > 500 && num > 0)
+                    {
+                        writer.Length = len;
+                        writer.Position = pos;
+                        break;
+                    }
+
+                    reliableMessageQueue.Dequeue();
+                    num++;
+                }
+
+                writer.EndMessage();
+                AmongUsClient.Instance.SendOrDisconnect(writer);
+                writer.Recycle();
             }
-
-            messageWriter.EndMessage();
-
-            AmongUsClient.Instance.SendOrDisconnect(messageWriter);
-
-            messageWriter.Recycle();
         }
         internal class CustomRpcMessage : Il2CppSystem.Object
         {

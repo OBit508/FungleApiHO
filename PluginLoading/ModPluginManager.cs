@@ -101,7 +101,7 @@ namespace FungleApiHO.PluginLoading
         {
             if (typeof(BaseChatCommand).IsAssignableFrom(type))
             {
-                ChatCommandManager.RegisterCommand(type, plugin);
+                ChatManager.RegisterCommand(type, plugin);
                 return;
             }
         }
