@@ -1,0 +1,77 @@
+﻿using BepInEx.Configuration;
+using FungleApiHO.Api;
+using FungleApiHO.PluginLoading;
+using FungleApiHO.Utilities;
+using Hazel;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Threading;
+
+namespace FungleApiHO.GameOptions.Collections
+{
+    public class OptionCollection
+    {
+        private static readonly object ConfigLock = new object();
+
+        public ModPlugin Plugin;
+        public List<IModdedOption> Options = new List<IModdedOption>();
+
+        public string UniqueName;
+        public string CategoryName;
+
+        public virtual void Initialize(ModPlugin modPlugin, List<IModdedOption> moddedOptions)
+        {
+            Plugin = modPlugin;
+            Options.AddRange(moddedOptions);
+
+            string collectionId = $"{CategoryName}_{UniqueName}";
+
+            ConfigFile configFile = FileManager.GetFile(modPlugin);
+
+            lock (ConfigLock)
+            {
+                modPlugin.OptionCollections.Add(this);
+
+                foreach (IModdedOption moddedOption in Options)
+                {
+                    moddedOption.Entry = configFile.Bind( collectionId, moddedOption.StringOptionId, moddedOption.DefaultValue.ToString());
+
+                    OptionManager.AllOptions[moddedOption.StringOptionId] = moddedOption;
+                }
+
+                try
+                {
+                    LoadOptions(configFile, collectionId);
+                }
+                catch
+                {
+                    FunglePlugin<FungleApiHOPlugin>.Logger.LogError("Found a corrupted ConfigEntry value from Options Collections, loading default.");
+                    SetAsDefault(true);
+                }
+            }
+        }
+        public virtual void LoadOptions(ConfigFile configFile, string collectionId) 
+        {
+            foreach (IModdedOption moddedOption in Options)
+            {
+                moddedOption.LoadValue(moddedOption.Entry);
+            }
+        }
+        public virtual void SetAsDefault(bool amHost)
+        {
+            foreach (IModdedOption moddedOption in Options)
+            {
+                moddedOption.SetValue(moddedOption.DefaultValue, amHost);
+            }
+        }
+        public OptionCollection(string categoryName, string uniqueName)
+        {
+            CategoryName = categoryName;
+            UniqueName = uniqueName;
+        }
+    }
+}

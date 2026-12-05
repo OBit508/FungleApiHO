@@ -1,0 +1,19 @@
+﻿using FungleApiHO.Translation;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace FungleApiHO.Api
+{
+    public static class FungleTranslation
+    {
+        public static Translator CountText { get; } = new Translator("Player Count");
+        public static Translator TeamPriorityText { get; } = new Translator("Team Priority");
+        public static Translator TeamsRemainText { get; } = new Translator("Remaining Teams: {0}");
+        public static Translator TeamsAmongUs { get; } = new Translator("There are {0} among us");
+        public static Translator ImpostorsText { get; } = new Translator("Impostors");
+        public static Translator AndText { get; } = new Translator(" and ");
+    }
+}

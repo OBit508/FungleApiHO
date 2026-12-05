@@ -35,6 +35,7 @@ namespace FungleApiHO.Api
     {
         public const string ModId = "fungleapiho";
         public static FungleApiHOPlugin Instance { get; private set; }
+        public static Harmony Harmony { get; } = new Harmony(ModId);
         public static ModPlugin Plugin => FunglePlugin<FungleApiHOPlugin>.Plugin;
         public MonoBehaviour Helper { get; private set; }
 
@@ -56,7 +57,7 @@ namespace FungleApiHO.Api
                 Interfaces = new Il2CppInterfaceCollection([typeof(IGameDataMessage)])
             });
 
-            new Harmony(ModId).PatchAll();
+            Harmony.PatchAll();
 
             Helper = AddComponent<FHelper>();
 

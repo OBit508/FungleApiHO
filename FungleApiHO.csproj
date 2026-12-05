@@ -15,6 +15,9 @@
   </PropertyGroup>
   <PropertyGroup />
   <ItemGroup>
+    <Compile Include="Api\FungleAssets.cs" />
+    <Compile Include="Api\FungleTranslation.cs" />
+    <Compile Include="Api\VanillaSettingTab.cs" />
     <Compile Include="Assets\AssetLoader.cs" />
     <Compile Include="Assets\GIF.cs" />
     <Compile Include="Assets\GIFDecoder.cs" />
@@ -45,30 +48,62 @@
     <Compile Include="Chat\DefaultCmds\NoclipCommand.cs" />
     <Compile Include="Chat\DefaultCmds\SummonDummyCommand.cs" />
     <Compile Include="Chat\Patches\ChatControllerPatch.cs" />
+    <Compile Include="Components\CustomRoleHolder.cs" />
+    <Compile Include="Components\ModsPage.cs" />
+    <Compile Include="Components\PluginChanger.cs" />
     <Compile Include="Extensions\ColorExtensions.cs" />
     <Compile Include="Extensions\EnumerableExtensions.cs" />
     <Compile Include="Extensions\Il2CppExtensions.cs" />
+    <Compile Include="Extensions\PlayerControlExtensions.cs" />
     <Compile Include="Extensions\StringExtensions.cs" />
     <Compile Include="Extensions\UnityEngineObjectExtensions.cs" />
     <Compile Include="Api\FungleApiHOPlugin.cs" />
     <Compile Include="Bots\PlayerBot.cs" />
+    <Compile Include="GameOptions\Collections\OptionCollection.cs" />
+    <Compile Include="GameOptions\Collections\RoleOptionCollection.cs" />
+    <Compile Include="GameOptions\Collections\TeamOptionCollection.cs" />
+    <Compile Include="GameOptions\IModdedOption.cs" />
+    <Compile Include="GameOptions\Lobby\LobbyTab.cs" />
+    <Compile Include="GameOptions\Lobby\RoleTab.cs" />
+    <Compile Include="GameOptions\OptionManager.cs" />
+    <Compile Include="GameOptions\Options\BaseModdedOption.cs" />
+    <Compile Include="GameOptions\Options\ModdedEnumOption.cs" />
+    <Compile Include="GameOptions\Options\ModdedNumberOption.cs" />
+    <Compile Include="GameOptions\Options\ModdedToggleOption.cs" />
     <Compile Include="GameOver\Patches\LogicGameFlowPatch.cs" />
     <Compile Include="GlobalPatches\PlayerControlPatchs.cs" />
     <Compile Include="Lobby\LobbyManager.cs" />
     <Compile Include="Networking\ModdedProtocol.cs" />
     <Compile Include="Networking\RpcStream.cs" />
+    <Compile Include="PluginLoading\FileManager.cs" />
     <Compile Include="PluginLoading\FunglePlugin.cs" />
     <Compile Include="PluginLoading\IFungleBasePlugin.cs" />
     <Compile Include="PluginLoading\ModPlugin.cs" />
     <Compile Include="PluginLoading\ModPluginManager.cs" />
+    <Compile Include="Roles\CustomRole.cs" />
+    <Compile Include="Teams\CrewmateTeam.cs" />
+    <Compile Include="Teams\ImpostorTeam.cs" />
+    <Compile Include="Teams\ModdedTeam.cs" />
+    <Compile Include="Teams\ModdedTeamManager.cs" />
+    <Compile Include="Teams\Team.cs" />
+    <Compile Include="Translation\Patches\TranslationControllerPatch.cs" />
+    <Compile Include="Translation\TranslationManager.cs" />
+    <Compile Include="Translation\Translator.cs" />
+    <Compile Include="Utilities\HarmonyHelper.cs" />
     <Compile Include="Utilities\Helpers.cs" />
+    <Compile Include="Utilities\IntroHelpers.cs" />
+    <Compile Include="Utilities\PrefabUtils.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\FungleAssets\cog.png" />
+    <EmbeddedResource Include="Assets\FungleAssets\empty.png" />
+    <EmbeddedResource Include="Assets\FungleAssets\nextButton.png" />
+    <EmbeddedResource Include="Assets\FungleAssets\UI_Hover.wav" />
+    <EmbeddedResource Include="Assets\FungleAssets\UI_Select.wav" />
   </ItemGroup>
   <ItemGroup>    
 	<PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" Private="false" ExcludeAssets="runtime;native" />
     <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" />
     <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" PrivateAssets="all" ExcludeAssets="runtime" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Assets\FungleAssets\" />
   </ItemGroup>
 </Project>

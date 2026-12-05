@@ -15,6 +15,7 @@ namespace FungleApiHO.PluginLoading
         string ModVersion => PluginInfo?.Metadata?.Version.Clean() ?? GetType().Assembly.GetName().Version?.ToString() ?? "0.0.0";
         bool UseAutoRegistration => true;
         bool RequiredOnAllClients => true;
+        void ShowCreditsScreen() { }
         void AlmostLoaded() { }
         void FullyLoaded() { }
     }
