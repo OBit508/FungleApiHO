@@ -32,6 +32,7 @@
     <Compile Include="Chat\DefaultCmds\HelpCommand.cs" />
     <Compile Include="Chat\DefaultCmds\KickCommand.cs" />
     <Compile Include="Chat\DefaultCmds\ModsCommand.cs" />
+    <Compile Include="Chat\DefaultCmds\NoclipCommand.cs" />
     <Compile Include="Chat\DefaultCmds\SpawnDummyCommand.cs" />
     <Compile Include="Chat\Patches\ChatControllerPatch.cs" />
     <Compile Include="Extensions\ColorExtensions.cs" />
