@@ -42,7 +42,6 @@
     <Compile Include="Extensions\StringExtensions.cs" />
     <Compile Include="Extensions\UnityEngineObjectExtensions.cs" />
     <Compile Include="FungleApiHOPlugin.cs" />
-    <Compile Include="Bots\Patches\IntroCutscenePatch.cs" />
     <Compile Include="Bots\PlayerBot.cs" />
     <Compile Include="GameOver\Patches\LogicGameFlowPatch.cs" />
     <Compile Include="GlobalPatches\PlayerControlPatchs.cs" />

@@ -39,7 +39,7 @@ namespace FungleApiHO.Bots
         public System.Collections.IEnumerator CoMove(Vector2 target, Action onArrive)
         {
             Vector2 last = transform.position;
-            while (Vector2.Distance(transform.position, target) > 0.05f)
+            while (Vector2.Distance(transform.position, target) >= 0.2f)
             {
                 if (Player.CanMove)
                 {
