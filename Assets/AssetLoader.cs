@@ -1,0 +1,229 @@
+﻿using FungleApiHO.Assets.Late;
+using FungleApiHO.Extensions;
+using FungleApiHO.Utilities;
+using Il2CppInterop.Runtime;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using UnityEngine;
+
+namespace FungleApiHO.Assets
+{
+    /// <summary>
+    /// A asset loader class
+    /// </summary>
+    public static class AssetLoader
+    {
+        internal static List<Func<object>> LateAssets = new List<Func<object>>();
+
+        /// <summary>
+        /// Reads an embedded text resource from the plugin assembly
+        /// </summary>
+        public static string ReadText(Assembly assembly, string resource)
+        {
+            using (Stream stream = assembly.GetManifestResourceStream(resource))
+            {
+                using (StreamReader sr = new StreamReader(stream))
+                {
+                    return sr.ReadToEnd();
+                }
+            }
+        }
+        /// <summary>
+        /// Loads an asset from an AssetBundle with optional DontUnload flag
+        /// </summary>
+        public static T LoadAsset<T>(this AssetBundle bundle, string name, bool dontUnload = true) where T : UnityEngine.Object
+        {
+            T asset = bundle.LoadAsset(name, Il2CppType.Of<T>()).SafeCast<T>();
+            if (dontUnload)
+            {
+                asset.DontUnload();
+            }
+            return asset;
+        }
+        /// <summary>
+        /// Loads an AssetBundle from an embedded resource
+        /// </summary>
+        public static AssetBundle LoadBundle(Assembly assembly, string resource)
+        {
+            using (Stream stream = assembly.GetManifestResourceStream(resource))
+            {
+                return AssetBundle.LoadFromMemory(stream.ToArray());
+            }
+        }
+        /// <summary>
+        /// Loads a WAV audio clip from an embedded resource
+        /// </summary>
+        public static AudioClip LoadAudio(Assembly assembly, string resource, string clipName, bool dontUnload = true)
+        {
+            using (Stream stream = assembly.GetManifestResourceStream(resource))
+            {
+                using (BinaryReader reader = new BinaryReader(stream))
+                {
+                    reader.BaseStream.Seek(12, SeekOrigin.Begin);
+                    int channels = 0;
+                    int sampleRate = 0;
+                    int bitsPerSample = 0;
+                    byte[] audioData = null;
+                    while (reader.BaseStream.Position < reader.BaseStream.Length)
+                    {
+                        string chunkId = Encoding.ASCII.GetString(reader.ReadBytes(4));
+                        int chunkSize = reader.ReadInt32();
+                        if (chunkId == "fmt ")
+                        {
+                            reader.ReadInt16();
+                            channels = reader.ReadInt16();
+                            sampleRate = reader.ReadInt32();
+                            reader.ReadInt32();
+                            reader.ReadInt16();
+                            bitsPerSample = reader.ReadInt16();
+                        }
+                        else if (chunkId == "data")
+                        {
+                            audioData = reader.ReadBytes(chunkSize);
+                            break;
+                        }
+                        else
+                        {
+                            reader.BaseStream.Seek(chunkSize, SeekOrigin.Current);
+                        }
+                    }
+                    float[] samples = ConvertPcmToFloat(audioData, bitsPerSample);
+                    AudioClip clip = AudioClip.Create(clipName, samples.Length / channels, channels, sampleRate, false);
+                    if (dontUnload)
+                    {
+                        clip.DontUnload();
+                    }
+                    clip.SetData(samples, 0);
+                    return clip;
+                }
+            }
+        }
+        /// <summary>
+        /// Loads a GIF file from an embedded resource and converts it into a GIF
+        /// </summary>
+        public static GIF LoadGIF(Assembly assembly, string resource, float pixelsPerUnit, bool loop = true)
+        {
+            using (GIFDecoder gifDecoder = new GIFDecoder())
+            {
+                using (Stream stream = assembly.GetManifestResourceStream(resource))
+                {
+                    gifDecoder.LoadGif(stream.ToArray());
+                    GIF gif = new GIF()
+                    {
+                        PixelsPerUnit = pixelsPerUnit,
+                        Loop = loop
+                    };
+                    gif.SetGif(gifDecoder.Frames, gifDecoder.FrameDelays);
+                    return gif;
+                }
+            }
+        }
+        /// <summary>
+        /// Loads a sprite from an embedded resource
+        /// </summary>
+        public static Sprite LoadSprite(Assembly assembly, string resource, float PixelsPerUnit, bool readable = false, bool dontUnload = true)
+        {
+            using (Stream stream = assembly.GetManifestResourceStream(resource))
+            {
+                Texture2D texture2D = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                texture2D.LoadImage(stream.ToArray(), !readable);
+
+                Sprite sprite = Sprite.Create(texture2D, new Rect(0f, 0f, texture2D.width, texture2D.height), new Vector2(0.5f, 0.5f), PixelsPerUnit);
+                if (dontUnload)
+                {
+                    sprite.DontUnload();
+                }
+                return sprite;
+            }
+        }
+        public static string ConvertToString(Texture2D tex, int width, int height, int size = 100)
+        {
+            if (tex == null || width <= 0 || height <= 0) return string.Empty;
+
+            Color32[] pixels = Resample(tex, width, height);
+
+            var sb = new StringBuilder(width * height * 20);
+            sb.Append($"<size={size}%><line-height=85%>");
+
+            for (int y = height - 1; y >= 0; y--)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    Color32 c = pixels[y * width + x];
+
+                    if (c.a < 1)
+                    {
+                        sb.Append("<alpha=#00>").Append("█");
+                        continue;
+                    }
+
+                    sb.Append("<#")
+                      .Append(c.r.ToString("x2"))
+                      .Append(c.g.ToString("x2"))
+                      .Append(c.b.ToString("x2"));
+
+                    if (c.a < 255) sb.Append(c.a.ToString("x2"));
+
+                    sb.Append('>').Append("█");
+                }
+
+                if (y > 0) sb.Append("<br>");
+            }
+
+            sb.Append("</line-height></size>");
+            return sb.ToString();
+        }
+        private static Color32[] Resample(Texture2D src, int width, int height)
+        {
+            RenderTexture rt = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32);
+            RenderTexture previous = RenderTexture.active;
+            FilterMode originalFilter = src.filterMode;
+
+            src.filterMode = FilterMode.Point;
+            Graphics.Blit(src, rt);
+            src.filterMode = originalFilter;
+
+            RenderTexture.active = rt;
+            var result = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            result.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+            result.Apply();
+
+            Color32[] pixels = result.GetPixels32();
+
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(rt);
+            GameObject.Destroy(result);
+
+            return pixels;
+        }
+        public static byte[] ToArray(this Stream stream)
+        {
+            byte[] data = new byte[stream.Length];
+            stream.Read(data, 0, data.Length);
+            return data;
+        }
+        private static float[] ConvertPcmToFloat(byte[] data, int bitsPerSample)
+        {
+            int sampleSize = bitsPerSample / 8;
+            int sampleCount = data.Length / sampleSize;
+            float[] samples = new float[sampleCount];
+            for (int i = 0; i < sampleCount; i++)
+            {
+                int index = i * sampleSize;
+                samples[i] = bitsPerSample switch
+                {
+                    8 => (data[index] - 128) / 128f,
+                    16 => BitConverter.ToInt16(data, index) / 32768f,
+                    24 => (((data[index + 2] << 24) | (data[index + 1] << 16) | (data[index] << 8)) >> 8) / 8388608f,
+                    32 => BitConverter.ToInt32(data, index) / 2147483648f,
+                    _ => 0
+                };
+            }
+            return samples;
+        }
+    }
+}

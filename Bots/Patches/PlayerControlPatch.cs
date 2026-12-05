@@ -1,5 +1,7 @@
 ﻿using BepInEx.Unity.IL2CPP.Utils.Collections;
 using Epic.OnlineServices.Presence;
+using FungleApiHO.Assets;
+using FungleApiHO.Assets.Late;
 using FungleApiHO.Lobby;
 using HarmonyLib;
 using Hazel;
@@ -16,6 +18,7 @@ namespace FungleApiHO.Bots.Patches
     [HarmonyPatch(typeof(PlayerControl))]
     internal static class PlayerControlPatch
     {
+        public static LateSprite Test = new LateSprite("FungleApiHO.Assets.teste.png", 100, true);
         public static PlayerControl WaitingReport;
         [HarmonyPatch(nameof(PlayerControl.Start))]
         [HarmonyPostfix]

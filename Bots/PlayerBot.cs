@@ -21,6 +21,7 @@ namespace FungleApiHO.Bots
         public bool IsReady;
         public bool RemoveBeforeStart;
         public bool RemoveBeforeMeeting;
+        public bool RemoveBeforeEndGame;
         public bool KeepGameRunning;
         
         public void MoveTo(Vector2 target, Action onArrive = null)

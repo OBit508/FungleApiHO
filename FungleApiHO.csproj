@@ -15,6 +15,15 @@
   </PropertyGroup>
   <PropertyGroup />
   <ItemGroup>
+    <Compile Include="Assets\AssetLoader.cs" />
+    <Compile Include="Assets\GIF.cs" />
+    <Compile Include="Assets\GIFDecoder.cs" />
+    <Compile Include="Assets\Late\LateAsset.cs" />
+    <Compile Include="Assets\Late\LateAudio.cs" />
+    <Compile Include="Assets\Late\LateBundle.cs" />
+    <Compile Include="Assets\Late\LateBundleAsset.cs" />
+    <Compile Include="Assets\Late\LateGIF.cs" />
+    <Compile Include="Assets\Late\LateSprite.cs" />
     <Compile Include="Attributes\FungleIgnore.cs" />
     <Compile Include="Attributes\RegisterPriority.cs" />
     <Compile Include="Attributes\RegisterTypeInIl2Cpp.cs" />
@@ -41,7 +50,7 @@
     <Compile Include="Extensions\Il2CppExtensions.cs" />
     <Compile Include="Extensions\StringExtensions.cs" />
     <Compile Include="Extensions\UnityEngineObjectExtensions.cs" />
-    <Compile Include="FungleApiHOPlugin.cs" />
+    <Compile Include="Api\FungleApiHOPlugin.cs" />
     <Compile Include="Bots\PlayerBot.cs" />
     <Compile Include="GameOver\Patches\LogicGameFlowPatch.cs" />
     <Compile Include="GlobalPatches\PlayerControlPatchs.cs" />
@@ -58,5 +67,8 @@
 	<PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" Private="false" ExcludeAssets="runtime;native" />
     <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" />
     <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Assets\FungleAssets\" />
   </ItemGroup>
 </Project>

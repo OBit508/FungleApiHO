@@ -9,6 +9,7 @@ using Cpp2IL.Core.Extensions;
 using FungleApiHO.Bots;
 using FungleApiHO.Networking;
 using FungleApiHO.PluginLoading;
+using FungleApiHO.Utilities;
 using HarmonyLib;
 using Hazel;
 using Il2CppInterop.Runtime.Injection;
@@ -22,10 +23,11 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.SceneManagement;
 using static FungleApiHO.Networking.RpcStream;
 using static UnityEngine.GraphicsBuffer;
 
-namespace FungleApiHO
+namespace FungleApiHO.Api
 {
     [BepInProcess("Among Us.exe")]
     [BepInPlugin(ModId, "FungleApiHO", "0.0.1")]
@@ -83,6 +85,14 @@ namespace FungleApiHO
                     ModPluginManager.RegisterTypes(mod);
                 }
             };
+
+            SceneManager.add_sceneLoaded(new Action<Scene, LoadSceneMode>(delegate (Scene scene, LoadSceneMode loadSceneMode)
+            {
+                if (!Helpers.GameIsRunning)
+                {
+                    Helpers.GameIsRunning = true;
+                }
+            }));
         }
         private class FHelper : MonoBehaviour { }
     }

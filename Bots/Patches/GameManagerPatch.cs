@@ -24,6 +24,14 @@ namespace FungleApiHO.Bots.Patches
                     info.Disconnected = false;
                     info.MarkDirty();
                 }
+
+                if (info.Object != null)
+                {
+                    if (info.Object.TryGetComponent(out PlayerBot playerBot) && playerBot.RemoveBeforeEndGame)
+                    {
+                        playerBot.Remove();
+                    }
+                }
             }
 
             __instance.ShouldCheckForGameEnd = false;
