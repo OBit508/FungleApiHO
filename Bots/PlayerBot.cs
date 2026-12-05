@@ -38,11 +38,13 @@ namespace FungleApiHO.Bots
         }
         public System.Collections.IEnumerator CoMove(Vector2 target, float speed, Action onArrive)
         {
-            Vector2 cur = transform.position;
-            while (Vector2.Distance(cur, target) > 0.05f)
+            while (Vector2.Distance(transform.position, target) > 0.05f)
             {
-                cur = Vector2.MoveTowards(cur, target, speed * Time.fixedDeltaTime);
-                Push(cur);
+                if (Player.CanMove)
+                {
+                    Player.MyPhysics.SetNormalizedVelocity((target - (Vector2)transform.position).normalized);
+                    Push(transform.position);
+                }
                 yield return new WaitForFixedUpdate();
             }
             moveRoutine = null;
