@@ -28,7 +28,7 @@ namespace FungleApiHO.Chat
 
             modPlugin.BasePlugin.Log.LogInfo($"Registered Chat Command {type.Name}");
         }
-        public static string TryFindSomeCommand(string entry, ref BaseChatCommand baseChatCommand)
+        public static string TryFindSomeCommand(string entry, bool useCmd, ref BaseChatCommand baseChatCommand)
         {
             if (!entry.StartsWith("/")) return string.Empty;
 
@@ -61,6 +61,8 @@ namespace FungleApiHO.Chat
                 {
                     command += " {" + baseChatCommand.Arguments[i] + "}";
                 }
+
+                if (useCmd) return $"/cmd {command.Substring(1)}";
 
                 return command;
             }

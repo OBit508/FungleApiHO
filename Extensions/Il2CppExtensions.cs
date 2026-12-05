@@ -1,8 +1,14 @@
-﻿using Il2CppInterop.Runtime;
+﻿using FungleApiHO.Extensions;
+using Il2CppInterop.Runtime;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
+using Il2CppInterop.Runtime.Runtime;
+using Il2CppSystem.Collections.Generic;
+using Il2CppSystem.IO;
+using Il2CppSystem.Runtime.Remoting.Messaging;
+using Steamworks;
 using System;
-using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 
