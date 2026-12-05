@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 
 namespace FungleApiHO.Chat.DefaultCmds
 {
-    internal class SpawnDummyCommand : BaseChatCommand
+    internal class SummonDummyCommand : BaseChatCommand
     {
-        public override string CommandName => "spDummy";
+        public override string CommandName => "summonDummy";
         public override void ExecuteCommand(IEnumerable<string> args, PlayerControl pc)
         {
             if (!AmongUsClient.Instance.AmHost) return;

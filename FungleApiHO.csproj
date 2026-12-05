@@ -20,6 +20,7 @@
     <Compile Include="Attributes\RegisterTypeInIl2Cpp.cs" />
     <Compile Include="Bots\BotManager.cs" />
     <Compile Include="Bots\Patches\AmongUsClientPatch.cs" />
+    <Compile Include="Bots\Patches\CustomNetworkTransformPatch.cs" />
     <Compile Include="Bots\Patches\GameManagerPatch.cs" />
     <Compile Include="Bots\Patches\MeetingHudPatch.cs" />
     <Compile Include="Bots\Patches\PlayerControlPatch.cs" />
@@ -33,7 +34,7 @@
     <Compile Include="Chat\DefaultCmds\KickCommand.cs" />
     <Compile Include="Chat\DefaultCmds\ModsCommand.cs" />
     <Compile Include="Chat\DefaultCmds\NoclipCommand.cs" />
-    <Compile Include="Chat\DefaultCmds\SpawnDummyCommand.cs" />
+    <Compile Include="Chat\DefaultCmds\SummonDummyCommand.cs" />
     <Compile Include="Chat\Patches\ChatControllerPatch.cs" />
     <Compile Include="Extensions\ColorExtensions.cs" />
     <Compile Include="Extensions\EnumerableExtensions.cs" />

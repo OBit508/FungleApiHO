@@ -23,10 +23,10 @@ namespace FungleApiHO.Bots
         public bool RemoveBeforeMeeting;
         public bool KeepGameRunning;
         
-        public void MoveTo(Vector2 target, float speed = 2.5f, Action onArrive = null)
+        public void MoveTo(Vector2 target, Action onArrive = null)
         {
             Stop();
-            moveRoutine = StartCoroutine(CoMove(target, speed, onArrive).WrapToIl2Cpp());
+            moveRoutine = StartCoroutine(CoMove(target, onArrive).WrapToIl2Cpp());
         }
         public void Stop()
         {
@@ -36,14 +36,19 @@ namespace FungleApiHO.Bots
             }
             moveRoutine = null;
         }
-        public System.Collections.IEnumerator CoMove(Vector2 target, float speed, Action onArrive)
+        public System.Collections.IEnumerator CoMove(Vector2 target, Action onArrive)
         {
+            Vector2 last = transform.position;
             while (Vector2.Distance(transform.position, target) > 0.05f)
             {
                 if (Player.CanMove)
                 {
                     Player.MyPhysics.SetNormalizedVelocity((target - (Vector2)transform.position).normalized);
-                    Push(transform.position);
+                    if (Vector2.Distance(last, transform.position) > 0.0001f)
+                    {
+                        last = transform.position;
+                        Push(transform.position);
+                    }
                 }
                 yield return new WaitForFixedUpdate();
             }
