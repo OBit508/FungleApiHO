@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ProjectGuid>{F8682408-96CA-4497-81EA-363D6F55E254}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>$(MSBuildProjectName)</RootNamespace>
+    <AssemblyName>$(MSBuildProjectName)</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <FileAlignment>512</FileAlignment>
+    <TargetFramework>net6.0</TargetFramework>
+	<LangVersion>12.0</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup>
+    <EnableDefaultItems>False</EnableDefaultItems>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Compile Include="Attributes\FungleIgnore.cs" />
+    <Compile Include="Attributes\RegisterPriority.cs" />
+    <Compile Include="Attributes\RegisterTypeInIl2Cpp.cs" />
+    <Compile Include="Bots\BotManager.cs" />
+    <Compile Include="Bots\Patches\AmongUsClientPatch.cs" />
+    <Compile Include="Bots\Patches\GameManagerPatch.cs" />
+    <Compile Include="Bots\Patches\MeetingHudPatch.cs" />
+    <Compile Include="Bots\Patches\PlayerControlPatch.cs" />
+    <Compile Include="Chat\BaseChatCommand.cs" />
+    <Compile Include="Chat\ChatCommandManager.cs" />
+    <Compile Include="Extensions\ColorExtensions.cs" />
+    <Compile Include="Extensions\EnumerableExtensions.cs" />
+    <Compile Include="Extensions\Il2CppExtensions.cs" />
+    <Compile Include="Extensions\StringExtensions.cs" />
+    <Compile Include="Extensions\UnityEngineObjectExtensions.cs" />
+    <Compile Include="FungleApiHOPlugin.cs" />
+    <Compile Include="Bots\Patches\IntroCutscenePatch.cs" />
+    <Compile Include="Bots\PlayerBot.cs" />
+    <Compile Include="GameOver\Patches\LogicGameFlowPatch.cs" />
+    <Compile Include="Lobby\LobbyManager.cs" />
+    <Compile Include="Networking\ModdedProtocol.cs" />
+    <Compile Include="Networking\RpcStream.cs" />
+    <Compile Include="PluginLoading\FunglePlugin.cs" />
+    <Compile Include="PluginLoading\IFungleBasePlugin.cs" />
+    <Compile Include="PluginLoading\ModPlugin.cs" />
+    <Compile Include="PluginLoading\ModPluginManager.cs" />
+    <Compile Include="Utilities\Helpers.cs" />
+  </ItemGroup>
+  <ItemGroup>    
+	<PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" Private="false" ExcludeAssets="runtime;native" />
+    <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+</Project>
