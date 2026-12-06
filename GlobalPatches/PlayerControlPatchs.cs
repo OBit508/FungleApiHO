@@ -29,7 +29,7 @@ namespace FungleApiHO.GlobalPatches
         [HarmonyPrefix]
         public static bool CheckColorPrefix(PlayerControl __instance, byte bodyColor)
         {
-            if (__instance.isDummy || !ExtraSettingsTab.Commands.Color.BooleanValue) return true;
+            if (__instance.isDummy || ExtraSettingsTab.Commands.Color.EnumValue != ExtraSettingsTab.UseCondition.Everyone) return true;
 
             __instance.RpcSetColor(bodyColor);
 

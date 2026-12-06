@@ -15,7 +15,7 @@ namespace FungleApiHO.Chat.DefaultCmds
         {
             if (!AmongUsClient.Instance.AmHost) return;
 
-            if (!ExtraSettingsTab.Commands.Color.BooleanValue)
+            if (ExtraSettingsTab.Commands.Color.EnumValue != ExtraSettingsTab.UseCondition.Everyone && !pc.AmOwner || ExtraSettingsTab.Commands.Color.EnumValue == ExtraSettingsTab.UseCondition.Nobody)
             {
                 ChatManager.SendSystemMessage(pc, "/color was disabled by host.");
                 return;

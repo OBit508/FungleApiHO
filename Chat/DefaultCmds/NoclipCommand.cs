@@ -29,7 +29,7 @@ namespace FungleApiHO.Chat.DefaultCmds
                 return;
             }
 
-            if (!ExtraSettingsTab.Commands.Noclip.BooleanValue)
+            if (ExtraSettingsTab.Commands.Noclip.EnumValue != ExtraSettingsTab.UseCondition.Everyone && !pc.AmOwner || ExtraSettingsTab.Commands.Noclip.EnumValue == ExtraSettingsTab.UseCondition.Nobody)
             {
                 ChatManager.SendSystemMessage(pc, "/noclip was disabled by host.");
                 return;
