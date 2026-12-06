@@ -1,5 +1,6 @@
 ﻿using BepInEx.Configuration;
 using BepInEx.Unity.IL2CPP;
+using FungleApiHO.GameOptions;
 using FungleApiHO.GameOptions.Collections;
 using FungleApiHO.Roles;
 using FungleApiHO.Teams;
@@ -21,6 +22,8 @@ namespace FungleApiHO.PluginLoading
         public List<ModdedTeam> Teams = new List<ModdedTeam>();
         public List<CustomRole> Roles = new List<CustomRole>();
         public List<OptionCollection> OptionCollections = new List<OptionCollection>();
+
+        public List<BaseSettingTab> SettingTabs = new List<BaseSettingTab>();
 
         public Dictionary<int, Type> AllPriorityTypes = new Dictionary<int, Type>();
         public List<Type> AllTypes = new List<Type>();

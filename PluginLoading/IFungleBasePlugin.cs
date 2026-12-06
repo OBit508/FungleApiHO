@@ -1,5 +1,7 @@
 ﻿using BepInEx;
 using BepInEx.Unity.IL2CPP;
+using FungleApiHO.GameOptions;
+using FungleApiHO.GameOptions.Lobby;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,5 +20,26 @@ namespace FungleApiHO.PluginLoading
         void ShowCreditsScreen() { }
         void AlmostLoaded() { }
         void FullyLoaded() { }
+        List<LobbyTab> LoadTabs(ModPlugin modPlugin)
+        {
+            List<LobbyTab> lobbyTabs = new List<LobbyTab>();
+
+            if (modPlugin.Teams.Count > 0)
+            {
+                lobbyTabs.Add(new TeamTab(modPlugin));
+            }
+
+            foreach (BaseSettingTab baseSettingTab in modPlugin.SettingTabs)
+            {
+                baseSettingTab.Initialize(modPlugin);
+                lobbyTabs.Add(new SettingTab(modPlugin, baseSettingTab));
+            }
+
+            if (modPlugin.Roles.FindAll(r => !r.HideInLobby).Count > 0)
+            {
+                lobbyTabs.Add(new RoleTab(modPlugin));
+            }
+            return lobbyTabs;
+        }
     }
 }

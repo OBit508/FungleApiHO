@@ -1,4 +1,5 @@
-﻿using FungleApiHO.Components;
+﻿using FungleApiHO.Api;
+using FungleApiHO.Components;
 using FungleApiHO.Extensions;
 using FungleApiHO.Utilities;
 using HarmonyLib;
@@ -28,7 +29,7 @@ namespace FungleApiHO.GlobalPatches
         [HarmonyPrefix]
         public static bool CheckColorPrefix(PlayerControl __instance, byte bodyColor)
         {
-            if (__instance.isDummy) return true;
+            if (__instance.isDummy || !ExtraSettingsTab.Commands.Color.BooleanValue) return true;
 
             __instance.RpcSetColor(bodyColor);
 

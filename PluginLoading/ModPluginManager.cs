@@ -1,9 +1,11 @@
 ﻿using BepInEx;
 using BepInEx.Unity.IL2CPP;
+using FungleApiHO.Api;
 using FungleApiHO.Attributes;
 using FungleApiHO.Bots.Patches;
 using FungleApiHO.Chat;
 using FungleApiHO.Components;
+using FungleApiHO.GameOptions;
 using FungleApiHO.Roles;
 using FungleApiHO.Teams;
 using FungleApiHO.Utilities;
@@ -34,6 +36,8 @@ namespace FungleApiHO.PluginLoading
             {
                 AddTypeRecursively(type, plugin, visited);
             }
+
+            plugin.ImplementedCredits = basePlugin.GetType().GetMethod(nameof(IFungleBasePlugin.ShowCreditsScreen), BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly) != null;
 
             plugin.AllPriorityTypes = plugin.AllPriorityTypes.OrderBy(x => x.Key).ToDictionary(x => x.Key, x => x.Value);
         }
@@ -100,12 +104,18 @@ namespace FungleApiHO.PluginLoading
             }
 
             fungleBasePlugin?.FullyLoaded();
+            OptionManager.LobbyTabs[plugin] = fungleBasePlugin.LoadTabs(plugin);
         }
         private static void ProcessType(Type type, ModPlugin plugin, ref bool registeredInIl2cpp)
         {
             if (typeof(BaseChatCommand).IsAssignableFrom(type))
             {
                 ChatManager.RegisterCommand(type, plugin);
+                return;
+            }
+            else if (typeof(BaseSettingTab).IsAssignableFrom(type))
+            {
+                plugin.SettingTabs.Add((BaseSettingTab)Activator.CreateInstance(type));
                 return;
             }
             else if (typeof(CustomRole).IsAssignableFrom(type))

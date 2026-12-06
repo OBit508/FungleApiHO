@@ -1,5 +1,6 @@
 ﻿using AmongUs.GameOptions;
 using AmongUs.InnerNet.GameDataMessages;
+using FungleApiHO.Api;
 using FungleApiHO.Bots;
 using FungleApiHO.Networking;
 using FungleApiHO.Utilities;
@@ -28,6 +29,12 @@ namespace FungleApiHO.Chat.DefaultCmds
                 return;
             }
 
+            if (!ExtraSettingsTab.Commands.Noclip.BooleanValue)
+            {
+                ChatManager.SendSystemMessage(pc, "/noclip was disabled by host.");
+                return;
+            }
+
             if (pc.gameObject.layer == LayerMask.NameToLayer("Ghost"))
             {
                 ChatManager.SendSystemMessage(pc, "You can't disable noclip.");
@@ -36,7 +43,7 @@ namespace FungleApiHO.Chat.DefaultCmds
             pc.gameObject.layer = LayerMask.NameToLayer("Ghost");
             if (!pc.AmOwner)
             {
-                MessageWriter messageWriter = AmongUsClient.Instance.StartRpcImmediately(BotManager.SystemBot.Player.NetId, 12, SendOption.Reliable, -1);
+                MessageWriter messageWriter = AmongUsClient.Instance.StartRpcImmediately(BotManager.SystemBot.Player.NetId, 12, SendOption.Reliable, pc.OwnerId);
                 messageWriter.WriteNetObject(pc);
                 messageWriter.Write((int)(MurderResultFlags.Succeeded | MurderResultFlags.DecisionByHost));
                 AmongUsClient.Instance.FinishRpcImmediately(messageWriter);

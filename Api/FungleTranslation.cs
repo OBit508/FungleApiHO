@@ -15,5 +15,7 @@ namespace FungleApiHO.Api
         public static Translator TeamsAmongUs { get; } = new Translator("There are {0} among us");
         public static Translator ImpostorsText { get; } = new Translator("Impostors");
         public static Translator AndText { get; } = new Translator(" and ");
+        public static Translator TeamConfigButtonText { get; } = new Translator("Teams Settings");
+        public static Translator TeamConfigDescText { get; } = new Translator("Edit the Teams settings for your lobby.");
     }
 }

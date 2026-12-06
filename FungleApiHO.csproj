@@ -15,6 +15,7 @@
   </PropertyGroup>
   <PropertyGroup />
   <ItemGroup>
+    <Compile Include="Api\ExtraSettingsTab.cs" />
     <Compile Include="Api\FungleAssets.cs" />
     <Compile Include="Api\FungleTranslation.cs" />
     <Compile Include="Api\VanillaSettingTab.cs" />
@@ -61,12 +62,15 @@
     <Compile Include="Extensions\UnityEngineObjectExtensions.cs" />
     <Compile Include="Api\FungleApiHOPlugin.cs" />
     <Compile Include="Bots\PlayerBot.cs" />
+    <Compile Include="GameOptions\BaseSettingTab.cs" />
     <Compile Include="GameOptions\Collections\OptionCollection.cs" />
     <Compile Include="GameOptions\Collections\RoleOptionCollection.cs" />
     <Compile Include="GameOptions\Collections\TeamOptionCollection.cs" />
     <Compile Include="GameOptions\IModdedOption.cs" />
     <Compile Include="GameOptions\Lobby\LobbyTab.cs" />
     <Compile Include="GameOptions\Lobby\RoleTab.cs" />
+    <Compile Include="GameOptions\Lobby\SettingTab.cs" />
+    <Compile Include="GameOptions\Lobby\TeamTab.cs" />
     <Compile Include="GameOptions\OptionManager.cs" />
     <Compile Include="GameOptions\Options\BaseModdedOption.cs" />
     <Compile Include="GameOptions\Options\ModdedEnumOption.cs" />
@@ -77,6 +81,7 @@
     <Compile Include="GameOptions\Patches\GameOptionsMenuPatch.cs" />
     <Compile Include="GameOptions\Patches\GameSettingMenuPatch.cs" />
     <Compile Include="GameOptions\Patches\RolesSettingMenuPatch.cs" />
+    <Compile Include="GameOptions\SettingsGroup.cs" />
     <Compile Include="GameOver\Patches\LogicGameFlowPatch.cs" />
     <Compile Include="GlobalPatches\PlayerControlPatchs.cs" />
     <Compile Include="Lobby\LobbyManager.cs" />

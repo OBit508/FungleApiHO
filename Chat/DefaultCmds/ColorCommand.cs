@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FungleApiHO.Api;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,6 +14,12 @@ namespace FungleApiHO.Chat.DefaultCmds
         public override void ExecuteCommand(IEnumerable<string> args, PlayerControl pc)
         {
             if (!AmongUsClient.Instance.AmHost) return;
+
+            if (!ExtraSettingsTab.Commands.Color.BooleanValue)
+            {
+                ChatManager.SendSystemMessage(pc, "/color was disabled by host.");
+                return;
+            }
 
             if (args.Count() == 1)
             {
