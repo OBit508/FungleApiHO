@@ -97,7 +97,7 @@ namespace FungleApiHO.Api
                 {
                     Helpers.GameIsRunning = true;
                     FungleAssets.LoadAll();
-                    TagManager.LoadInternalTags();
+                    Helper.StartCoroutine(TagManager.LoadInternalTags().WrapToIl2Cpp());
                 }
             }));
         }

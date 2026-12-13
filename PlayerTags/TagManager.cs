@@ -10,6 +10,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace FungleApiHO.PlayerTags
 {
@@ -44,16 +45,25 @@ namespace FungleApiHO.PlayerTags
             }
             return Color.white;
         }
-        internal static void LoadInternalTags()
+        internal static System.Collections.IEnumerator LoadInternalTags()
         {
-            foreach (JsonTag jsonTag in JsonSerializer.Deserialize<IEnumerable<JsonTag>>(AssetLoader.ReadText(Assembly.GetExecutingAssembly(), "FungleApiHO.Assets.FungleAssets.DefaultTags.json")))
+            string json = AssetLoader.ReadText(Assembly.GetExecutingAssembly(), "FungleApiHO.Assets.FungleAssets.DefaultTags.json");
+            UnityWebRequest request = UnityWebRequest.Get("https://raw.githubusercontent.com/OBit508/FungleApiHO/refs/heads/master/Assets/FungleAssets/DefaultTags.json");
+            yield return request.SendWebRequest();
+            if (request.result == UnityWebRequest.Result.Success)
+            {
+                json = request.downloadHandler.text;
+            }
+            foreach (JsonTag jsonTag in JsonSerializer.Deserialize<IEnumerable<JsonTag>>(json))
             {
                 if (PlTags.TryGetValue(jsonTag.FriendCode, out List<BaseTag> tags))
                 {
                     tags.Add(jsonTag);
-                    return;
                 }
-                PlTags[jsonTag.FriendCode] = new List<BaseTag>() { jsonTag };
+                else
+                {
+                    PlTags[jsonTag.FriendCode] = new List<BaseTag>() { jsonTag };
+                }
             }
         }
         [FungleIgnore]
