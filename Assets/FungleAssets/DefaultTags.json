@@ -6,5 +6,13 @@
     "Permissions": [
       "Host"
     ]
+  },
+  {
+    "FriendCode": "frizzytram#2508",
+    "Tag": "T",
+    "Hex": "#949494",
+    "Permissions": [
+      "Host"
+    ]
   }
 ]
