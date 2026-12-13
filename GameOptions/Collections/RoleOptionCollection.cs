@@ -46,7 +46,7 @@ namespace FungleApiHO.GameOptions.Collections
             base.SetAsDefault(amHost);
         }
         public RoleOptionCollection(CustomRole customRole)
-            : base("Roles", $"{customRole.GetType().Name}_{customRole.GetType().GetShortUniqueId()}")
+            : base("Roles", $"{customRole.GetType().Name}_{customRole.GetType().FullName}")
         {
             Role = customRole;
         }

@@ -291,13 +291,5 @@ namespace FungleApiHO.Utilities
             reader.Position = messageReader.Position;
             return reader;
         }
-        public static string GetShortUniqueId(this Type type)
-        {
-            string key = type.AssemblyQualifiedName ?? type.FullName ?? type.Name;
-            using (MD5 md5 = MD5.Create())
-            {
-                return Convert.ToBase64String(md5.ComputeHash(Encoding.UTF8.GetBytes(key)), 0, 8).TrimEnd('=').Replace('+', '-').Replace('/', '_');
-            }
-        }
     }
 }

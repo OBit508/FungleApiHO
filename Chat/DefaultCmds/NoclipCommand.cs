@@ -25,19 +25,19 @@ namespace FungleApiHO.Chat.DefaultCmds
 
             if (LobbyBehaviour.Instance == null)
             {
-                ChatManager.SendSystemMessage(pc, "This command only can be used on lobby.");
+                ChatManager.SendSystemMessage(pc, ChatTranslations.OnlyLobbyCmdMessage.GetString());
                 return;
             }
 
             if (ExtraSettingsTab.Commands.Noclip.EnumValue != ExtraSettingsTab.UseCondition.Everyone && !pc.AmOwner || ExtraSettingsTab.Commands.Noclip.EnumValue == ExtraSettingsTab.UseCondition.Nobody)
             {
-                ChatManager.SendSystemMessage(pc, "/noclip was disabled by host.");
+                ChatManager.SendSystemMessage(pc, ChatTranslations.CmdDisabledMessage.GetString());
                 return;
             }
 
             if (pc.gameObject.layer == LayerMask.NameToLayer("Ghost"))
             {
-                ChatManager.SendSystemMessage(pc, "You can't disable noclip.");
+                ChatManager.SendSystemMessage(pc, ChatTranslations.NoclipDisableMessage.GetString());
                 return;
             }
             pc.gameObject.layer = LayerMask.NameToLayer("Ghost");
@@ -48,7 +48,7 @@ namespace FungleApiHO.Chat.DefaultCmds
                 messageWriter.Write((int)(MurderResultFlags.Succeeded | MurderResultFlags.DecisionByHost));
                 AmongUsClient.Instance.FinishRpcImmediately(messageWriter);
             }
-            ChatManager.SendSystemMessage(pc, "Noclip enabled (it will be disabled when game starts).");
+            ChatManager.SendSystemMessage(pc, ChatTranslations.NoclipMessage.GetString());
         }
     }
 }

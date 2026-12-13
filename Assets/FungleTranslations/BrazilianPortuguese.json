@@ -1,0 +1,17 @@
+{
+  "language": "pt-br",
+
+  "CountPerGame": "Nº por jogo",
+  "SpawnChance": "% de chance",
+  "ChanceText": "Chance",
+  "PriorityText": "Prioridade",
+  "CountText": "Quantidade de Jogadores",
+  "TeamPriorityText": "Prioridade do Time",
+  "TeamsRemainText": "Times Restantes: {0}",
+  "TeamsAmongUs": "Há {0} entre nós",
+  "ImpostorsText": "Impostores",
+  "AndText": " e ",
+  "TeamConfigButtonText": "Configurações dos Times",
+  "TeamConfigDescText": "Edite as configurações de Times para sua sala.",
+  "LobbyMessage": "<b>Bem-vindo!</b>\nVocê está jogando em um lobby <color=red>modificado</color>.\n<size=1.5>Criado usando <b><color=#454545>FungleApiHO v{0}</color></b></size>\n\n<b>/mods</b> para listar os mods carregados\n<b>/help</b> para mais informações"
+}

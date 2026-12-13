@@ -1,4 +1,5 @@
-﻿using FungleApiHO.Api;
+﻿using BepInEx.Unity.IL2CPP.Utils.Collections;
+using FungleApiHO.Api;
 using FungleApiHO.Components;
 using FungleApiHO.Extensions;
 using FungleApiHO.Utilities;
@@ -18,12 +19,14 @@ namespace FungleApiHO.GlobalPatches
         internal static List<Il2CppSystem.Type> AllPlayerComponents = new List<Il2CppSystem.Type>();
         [HarmonyPatch(nameof(PlayerControl.Start))]
         [HarmonyPrefix]
-        public static void StartPrefix(PlayerControl __instance)
+        public static bool StartPrefix(PlayerControl __instance, ref Il2CppSystem.Collections.IEnumerator __result)
         {
             foreach (Il2CppSystem.Type type in AllPlayerComponents)
             {
                 __instance.gameObject.AddComponent(type).SafeCast<PlayerComponent>().player = __instance;
             }
+            __result = __instance.GetComponent<Components.PlayerHelper>().StartPlayer().WrapToIl2Cpp();
+            return false;
         }
         [HarmonyPatch(nameof(PlayerControl.CheckColor))]
         [HarmonyPrefix]

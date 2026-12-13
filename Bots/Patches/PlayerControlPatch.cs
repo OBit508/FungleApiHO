@@ -1,8 +1,8 @@
 ﻿using BepInEx.Unity.IL2CPP.Utils.Collections;
 using Epic.OnlineServices.Presence;
+using FungleApiHO.Api;
 using FungleApiHO.Assets;
 using FungleApiHO.Assets.Late;
-using FungleApiHO.Lobby;
 using HarmonyLib;
 using Hazel;
 using System;
@@ -92,7 +92,7 @@ namespace FungleApiHO.Bots.Patches
         }
         public static System.Collections.IEnumerator WaitForPlayer(PlayerControl playerControl)
         {
-            yield return playerControl.AssertWithTimeout(new Func<bool>(() => GameData.Instance != null && playerControl.Data != null && !playerControl.Data.IsIncomplete), new Action(delegate { }), 30f);
+            while (GameData.Instance == null || playerControl.Data == null || playerControl.Data.IsIncomplete) yield return null;
 
             if (playerControl.TryGetComponent(out PlayerBot playerBot))
             {
@@ -113,7 +113,7 @@ namespace FungleApiHO.Bots.Patches
                         playerOutfit.SkinId = "skin_Wall";
                     }, delegate (PlayerBot bot)
                     {
-                        HudManager.Instance.Chat.AddChat(bot.Player, LobbyManager.LobbyMessage, true);
+                        HudManager.Instance.Chat.AddChat(bot.Player, string.Format(FungleTranslation.LobbyMessage.GetString(), FungleApiHOPlugin.Instance.ModVersion), true);
                     });
                     BotManager.SystemBot.RemoveBeforeStart = true;
                     BotManager.SystemBot.RemoveBeforeMeeting = true;
@@ -121,7 +121,7 @@ namespace FungleApiHO.Bots.Patches
                 else if (BotManager.SystemBot != null)
                 {
                     MessageWriter messageWriter = AmongUsClient.Instance.StartRpcImmediately(BotManager.SystemBot.Player.NetId, 13, SendOption.Reliable, playerControl.OwnerId);
-                    messageWriter.Write(LobbyManager.LobbyMessage);
+                    messageWriter.Write(string.Format(FungleTranslation.LobbyMessage.GetString(), FungleApiHOPlugin.Instance.ModVersion));
                     AmongUsClient.Instance.FinishRpcImmediately(messageWriter);
                 }
             }

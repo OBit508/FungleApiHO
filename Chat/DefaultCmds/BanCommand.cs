@@ -1,4 +1,6 @@
-﻿using System;
+﻿using FungleApiHO.Api;
+using FungleApiHO.Components;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,9 +16,9 @@ namespace FungleApiHO.Chat.DefaultCmds
         {
             if (!AmongUsClient.Instance.AmHost) return;
 
-            if (!pc.AmOwner)
+            if (!pc.GetComponent<PlayerHelper>().HasHostAuthority)
             {
-                ChatManager.SendSystemMessage(pc, "Only the host can use this command.");
+                ChatManager.SendSystemMessage(pc, ChatTranslations.OnlyHostCmdMessage.GetString());
                 return;
             }
 

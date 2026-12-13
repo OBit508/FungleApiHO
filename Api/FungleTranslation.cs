@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace FungleApiHO.Api
 {
+    [Translation("FungleApiHO.Assets.FungleTranslations")]
     public static class FungleTranslation
     {
         public static Translator CountText { get; } = new Translator("Player Count");
@@ -17,5 +18,6 @@ namespace FungleApiHO.Api
         public static Translator AndText { get; } = new Translator(" and ");
         public static Translator TeamConfigButtonText { get; } = new Translator("Teams Settings");
         public static Translator TeamConfigDescText { get; } = new Translator("Edit the Teams settings for your lobby.");
+        public static Translator LobbyMessage { get; } = new Translator("<b>Welcome!</b>\nYou're playing in a <color=red>modded</color> lobby.\n<size=1.5>Created using <b><color=#454545>FungleApiHO v{0}</color></b></size>\n\n<b>/mods</b> to list loaded mods\n<b>/help</b> for more");
     }
 }

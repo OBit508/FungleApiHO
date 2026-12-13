@@ -1,0 +1,11 @@
+{
+  "language": "pt-br",
+
+  "SetColorMessage": "Sua cor foi alterada.",
+  "InvalidColorMessage": "ID de cor inválido.",
+  "NoclipMessage": "Noclip ativado (será desativado quando a partida começar).",
+  "NoclipDisableMessage": "Você não pode desativar o noclip.",
+  "CmdDisabledMessage": "Este comando foi desativado pelo anfitrião.",
+  "OnlyHostCmdMessage": "Somente o anfitrião pode usar este comando.",
+  "OnlyLobbyCmdMessage": "Este comando só pode ser usado no lobby."
+}

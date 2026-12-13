@@ -1,4 +1,6 @@
 ﻿using FungleApiHO.Api;
+using FungleApiHO.Extensions;
+using FungleApiHO.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,7 +19,7 @@ namespace FungleApiHO.Chat.DefaultCmds
 
             if (ExtraSettingsTab.Commands.Color.EnumValue != ExtraSettingsTab.UseCondition.Everyone && !pc.AmOwner || ExtraSettingsTab.Commands.Color.EnumValue == ExtraSettingsTab.UseCondition.Nobody)
             {
-                ChatManager.SendSystemMessage(pc, "/color was disabled by host.");
+                ChatManager.SendSystemMessage(pc, ChatTranslations.CmdDisabledMessage.GetString());
                 return;
             }
 
@@ -25,8 +27,26 @@ namespace FungleApiHO.Chat.DefaultCmds
             {
                 if (byte.TryParse(args.ElementAt(0), out byte result))
                 {
+                    if (result >= Palette.PlayerColors.Count)
+                    {
+                        ChatManager.SendSystemMessage(pc, ChatTranslations.InvalidColorMessage.GetString());
+                        return;
+                    }
+
                     pc.RpcSetColor(result);
-                    ChatManager.SendSystemMessage(pc, "Your color has been changed.");
+                    ChatManager.SendSystemMessage(pc, ChatTranslations.SetColorMessage.GetString());
+                }
+                else
+                {
+                    string st = args.ElementAt(0).ToLower();
+                    StringNames stringNames = Palette.ColorNames.FirstOrDefault(c => c.GetString().ToLower() == st);
+                    if (stringNames != default)
+                    {
+                        pc.RpcSetColor((byte)Palette.ColorNames.GetIndex(stringNames));
+                        ChatManager.SendSystemMessage(pc, ChatTranslations.SetColorMessage.GetString());
+                        return;
+                    }
+                    ChatManager.SendSystemMessage(pc, ChatTranslations.InvalidColorMessage.GetString());
                 }
             }
         }

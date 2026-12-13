@@ -30,7 +30,7 @@ namespace FungleApiHO.GameOptions.Options
         public abstract void SaveValue(ConfigEntry<string> configEntry);
         public abstract void LoadValue(ConfigEntry<string> configEntry);
         public abstract OptionBehaviour CreateOption(Transform parent);
-        public virtual void Initialize(PropertyInfo propertyInfo) { StringOptionId = $"{propertyInfo.Name}.{propertyInfo.DeclaringType.GetShortUniqueId()}"; }
-        public virtual void Initialize(FieldInfo fieldInfo) { StringOptionId = $"{fieldInfo.Name}.{fieldInfo.DeclaringType.GetShortUniqueId()}"; }
+        public virtual void Initialize(PropertyInfo propertyInfo) { StringOptionId = $"{propertyInfo.Name}.{propertyInfo.DeclaringType.FullName}"; }
+        public virtual void Initialize(FieldInfo fieldInfo) { StringOptionId = $"{fieldInfo.Name}.{fieldInfo.DeclaringType.FullName}"; }
     }
 }

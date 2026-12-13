@@ -11,6 +11,7 @@ using FungleApiHO.Bots;
 using FungleApiHO.GameOptions;
 using FungleApiHO.GameOptions.Lobby;
 using FungleApiHO.Networking;
+using FungleApiHO.PlayerTags;
 using FungleApiHO.PluginLoading;
 using FungleApiHO.Utilities;
 using HarmonyLib;
@@ -96,6 +97,7 @@ namespace FungleApiHO.Api
                 {
                     Helpers.GameIsRunning = true;
                     FungleAssets.LoadAll();
+                    TagManager.LoadInternalTags();
                 }
             }));
         }

@@ -41,7 +41,7 @@ namespace FungleApiHO.GameOptions
                         Groups.Add(group);
                     }
                 }
-                OptionCollection = new OptionCollection(type.FullName, type.GetShortUniqueId());
+                OptionCollection = new OptionCollection(type.FullName, type.FullName);
                 OptionCollection.Initialize(modPlugin, moddedOptions);
                 initialized = true;
             }

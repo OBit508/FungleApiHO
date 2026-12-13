@@ -18,6 +18,7 @@
     <Compile Include="Api\ExtraSettingsTab.cs" />
     <Compile Include="Api\FungleAssets.cs" />
     <Compile Include="Api\FungleTranslation.cs" />
+    <Compile Include="Api\Rpcs\RpcSendTagEnabled.cs" />
     <Compile Include="Api\VanillaSettingTab.cs" />
     <Compile Include="Assets\AssetLoader.cs" />
     <Compile Include="Assets\GIF.cs" />
@@ -31,6 +32,9 @@
     <Compile Include="Attributes\FungleIgnore.cs" />
     <Compile Include="Attributes\RegisterPriority.cs" />
     <Compile Include="Attributes\RegisterTypeInIl2Cpp.cs" />
+    <Compile Include="Base\Rpc\AdvancedRpc.cs" />
+    <Compile Include="Base\Rpc\RpcHelper.cs" />
+    <Compile Include="Base\Rpc\SimpleRpc.cs" />
     <Compile Include="Bots\BotManager.cs" />
     <Compile Include="Bots\Patches\AmongUsClientPatch.cs" />
     <Compile Include="Bots\Patches\CustomNetworkTransformPatch.cs" />
@@ -39,6 +43,7 @@
     <Compile Include="Bots\Patches\PlayerControlPatch.cs" />
     <Compile Include="Chat\BaseChatCommand.cs" />
     <Compile Include="Chat\ChatManager.cs" />
+    <Compile Include="Chat\ChatTranslations.cs" />
     <Compile Include="Chat\DefaultCmds\BanCommand.cs" />
     <Compile Include="Chat\DefaultCmds\CmdProxy.cs" />
     <Compile Include="Chat\DefaultCmds\ColorCommand.cs" />
@@ -52,6 +57,7 @@
     <Compile Include="Components\CustomRoleHolder.cs" />
     <Compile Include="Components\ModsPage.cs" />
     <Compile Include="Components\PlayerComponent.cs" />
+    <Compile Include="Components\PlayerHelper.cs" />
     <Compile Include="Components\PluginChanger.cs" />
     <Compile Include="Components\Updater.cs" />
     <Compile Include="Extensions\ColorExtensions.cs" />
@@ -84,8 +90,11 @@
     <Compile Include="GameOptions\SettingsGroup.cs" />
     <Compile Include="GameOver\Patches\LogicGameFlowPatch.cs" />
     <Compile Include="GlobalPatches\PlayerControlPatchs.cs" />
-    <Compile Include="Lobby\LobbyManager.cs" />
+    <Compile Include="Networking\CustomRPCManager.cs" />
     <Compile Include="Networking\ModdedProtocol.cs" />
+    <Compile Include="Networking\Patches\HandleGameDataInnerPatch.cs" />
+    <Compile Include="Networking\Rpc.cs" />
+    <Compile Include="Api\Rpcs\RpcSendAmModded.cs" />
     <Compile Include="Networking\RpcStream.cs" />
     <Compile Include="PluginLoading\FileManager.cs" />
     <Compile Include="PluginLoading\FunglePlugin.cs" />
@@ -94,18 +103,30 @@
     <Compile Include="PluginLoading\ModPluginManager.cs" />
     <Compile Include="Roles\CustomRole.cs" />
     <Compile Include="Roles\CustomRoleManager.cs" />
+    <Compile Include="Roles\Vanilla\CrewmateRole.cs" />
+    <Compile Include="PlayerTags\BaseTag.cs" />
+    <Compile Include="PlayerTags\HostTag.cs" />
+    <Compile Include="PlayerTags\TagManager.cs" />
     <Compile Include="Teams\CrewmateTeam.cs" />
     <Compile Include="Teams\ImpostorTeam.cs" />
     <Compile Include="Teams\ModdedTeam.cs" />
     <Compile Include="Teams\ModdedTeamManager.cs" />
     <Compile Include="Teams\Team.cs" />
     <Compile Include="Translation\Patches\TranslationControllerPatch.cs" />
+    <Compile Include="Translation\TranslationAttribute.cs" />
     <Compile Include="Translation\TranslationManager.cs" />
     <Compile Include="Translation\Translator.cs" />
     <Compile Include="Utilities\HarmonyHelper.cs" />
     <Compile Include="Utilities\Helpers.cs" />
     <Compile Include="Utilities\IntroHelpers.cs" />
     <Compile Include="Utilities\PrefabUtils.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\ChatTranslations\BrazilianPortuguese.json" />
+    <EmbeddedResource Include="Assets\FungleAssets\DefaultTags.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\FungleTranslations\BrazilianPortuguese.json" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Assets\FungleAssets\cog.png" />
@@ -118,5 +139,8 @@
 	<PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" Private="false" ExcludeAssets="runtime;native" />
     <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" />
     <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Assets\ChatTranslations\" />
   </ItemGroup>
 </Project>

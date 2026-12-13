@@ -51,7 +51,7 @@ namespace FungleApiHO.GameOptions.Collections
             base.SetAsDefault(amHost);
         }
         public TeamOptionCollection(ModdedTeam moddedTeam)
-            :base("Teams", $"{moddedTeam.GetType().Name}_{moddedTeam.GetType().GetShortUniqueId()}")
+            :base("Teams", $"{moddedTeam.GetType().Name}_{moddedTeam.GetType().FullName}")
         {
             Team = moddedTeam;
         }

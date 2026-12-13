@@ -1,6 +1,7 @@
 ﻿using AmongUs.Data;
 using AmongUs.InnerNet.GameDataMessages;
 using Assets.CoreScripts;
+using FungleApiHO.Components;
 using FungleApiHO.Utilities;
 using HarmonyLib;
 using System;
@@ -64,6 +65,18 @@ namespace FungleApiHO.Chat.Patches
 
             BaseChatCommand baseChatCommand = null;
 
+            if (string.IsNullOrEmpty(chatText)) return true;
+
+            PlayerHelper playerHelper = sourcePlayer.GetComponent<PlayerHelper>();
+
+            bool usingTag = !AmongUsClient.Instance.IsGameStarted && playerHelper.ModdedPlayer && playerHelper.UsingTag;
+            if (usingTag)
+            {
+                chatText = chatText.Substring(1);
+            }
+
+            if (string.IsNullOrEmpty(chatText)) return true;
+
             bool useCmd = false;
 
             if (chatText.StartsWith("/cmd ") && chatText.Length > 5)
@@ -104,7 +117,7 @@ namespace FungleApiHO.Chat.Patches
                         {
                             chatText = BlockedWords.CensorWords(chatText, false);
                         }
-                        pooledBubble.SetText(chatText);
+                        pooledBubble.SetText(usingTag ? $"\n{chatText}" : chatText);
                         pooledBubble.AlignChildren();
                         __instance.AlignAllBubbles();
                         if (!__instance.IsOpenOrOpening && __instance.notificationRoutine == null)
@@ -137,7 +150,9 @@ namespace FungleApiHO.Chat.Patches
         { 
             public static bool Prefix(PlayerControl __instance, string chatText)
             {
-                if (!__instance.AmOwner || !AmongUsClient.Instance.AmHost) return true;
+                if (!__instance.AmOwner) return true;
+
+                bool usingTag = !AmongUsClient.Instance.IsGameStarted && __instance.GetComponent<PlayerHelper>().UsingTag;
 
                 if (string.IsNullOrWhiteSpace(chatText))
                 {
@@ -145,12 +160,12 @@ namespace FungleApiHO.Chat.Patches
                 }
                 if (AmongUsClient.Instance.AmClient && DestroyableSingleton<HudManager>.Instance)
                 {
-                    DestroyableSingleton<HudManager>.Instance.Chat.AddChat(__instance, chatText, true);
+                    DestroyableSingleton<HudManager>.Instance.Chat.AddChat(__instance, usingTag ? $"\n{chatText}" : chatText, true);
                 }
 
-                if (!chatText.StartsWith("/cmd "))
+                if (!chatText.StartsWith("/cmd ") || !AmongUsClient.Instance.AmHost)
                 {
-                    RpcSendChatMessage rpcSendChatMessage = new RpcSendChatMessage(__instance.NetId, chatText);
+                    RpcSendChatMessage rpcSendChatMessage = new RpcSendChatMessage(__instance.NetId, usingTag ? $"\n{chatText}" : chatText);
                     AmongUsClient.Instance.LateBroadcastReliableMessage(rpcSendChatMessage.SafeCast<IGameDataMessage>());
                 }
 

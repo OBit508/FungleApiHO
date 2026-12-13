@@ -2,12 +2,16 @@
 using BepInEx.Unity.IL2CPP;
 using FungleApiHO.Api;
 using FungleApiHO.Attributes;
+using FungleApiHO.Base.Rpc;
 using FungleApiHO.Bots.Patches;
 using FungleApiHO.Chat;
 using FungleApiHO.Components;
 using FungleApiHO.GameOptions;
+using FungleApiHO.Networking;
+using FungleApiHO.PlayerTags;
 using FungleApiHO.Roles;
 using FungleApiHO.Teams;
+using FungleApiHO.Translation;
 using FungleApiHO.Utilities;
 using GameCore;
 using HarmonyLib;
@@ -77,6 +81,12 @@ namespace FungleApiHO.PluginLoading
                         {
                             ClassInjector.RegisterTypeInIl2Cpp(type);
                         }
+
+                        TranslationAttribute translationAttribute = type.GetCustomAttribute<TranslationAttribute>();
+                        if (translationAttribute != null)
+                        {
+                            TranslationManager.TranslateFromJsonFolder(plugin.ModAssembly, type, translationAttribute.JsonFolderPath);
+                        }
                     }
                     catch (Exception ex)
                     {
@@ -94,6 +104,12 @@ namespace FungleApiHO.PluginLoading
                         if (!registeredInIl2cpp && type.GetCustomAttribute<RegisterTypeInIl2Cpp>() != null)
                         {
                             ClassInjector.RegisterTypeInIl2Cpp(type);
+                        }
+
+                        TranslationAttribute translationAttribute = type.GetCustomAttribute<TranslationAttribute>();
+                        if (translationAttribute != null)
+                        {
+                            TranslationManager.TranslateFromJsonFolder(plugin.ModAssembly, type, translationAttribute.JsonFolderPath);
                         }
                     }
                     catch (Exception ex)
@@ -121,6 +137,16 @@ namespace FungleApiHO.PluginLoading
             else if (typeof(CustomRole).IsAssignableFrom(type))
             {
                 CustomRoleManager.RegisterRole(type, plugin);
+                return;
+            }
+            else if (typeof(BaseTag).IsAssignableFrom(type))
+            {
+                TagManager.Tags[type] = (BaseTag)Activator.CreateInstance(type);
+                return;
+            }
+            else if (typeof(RpcHelper).IsAssignableFrom(type))
+            {
+                CustomRpcManager.RegisterRpc(type, plugin);
                 return;
             }
             else if (typeof(ModdedTeam).IsAssignableFrom(type))

@@ -1,5 +1,7 @@
 ﻿using AmongUs.InnerNet.GameDataMessages;
 using BepInEx.Unity.IL2CPP.Utils.Collections;
+using FungleAPI.Base.Rpc;
+using FungleApiHO.Base.Rpc;
 using Hazel;
 using Il2CppInterop.Runtime;
 using InnerNet;
@@ -9,6 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
+using static Il2CppSystem.Globalization.CultureInfo;
 
 namespace FungleApiHO.Networking
 {
@@ -18,6 +21,22 @@ namespace FungleApiHO.Networking
         public void AddMessage(IGameDataMessage rpcMessage)
         {
             reliableMessageQueue.Enqueue(rpcMessage);
+        }
+        public void AddMessage(SimpleRpc simpleRpc, InnerNetObject innerNetObject)
+        {
+            reliableMessageQueue.Enqueue(simpleRpc.SendLate(innerNetObject, false));
+        }
+        public void AddMessage<TNetObject>(SimpleRpc<TNetObject> simpleRpc, TNetObject innerNetObject) where TNetObject : InnerNetObject
+        {
+            reliableMessageQueue.Enqueue(simpleRpc.SendLate(innerNetObject, false));
+        }
+        public void AddMessage<DataT>(AdvancedRpc<DataT> advancedRpc, DataT data, InnerNetObject innerNetObject)
+        {
+            reliableMessageQueue.Enqueue(advancedRpc.SendLate(data, innerNetObject, false));
+        }
+        public void AddMessage<DataT, TNetObject>(AdvancedRpc<DataT, TNetObject> advancedRpc, DataT data, TNetObject innerNetObject) where TNetObject : InnerNetObject
+        {
+            reliableMessageQueue.Enqueue(advancedRpc.SendLate(data, innerNetObject, false));
         }
         public void AddMessage(uint netId, byte callId, Action<MessageWriter> write)
         {
@@ -67,7 +86,7 @@ namespace FungleApiHO.Networking
                 writer.Recycle();
             }
         }
-        internal class CustomRpcMessage : Il2CppSystem.Object
+        public class CustomRpcMessage : Il2CppSystem.Object
         {
             public GameDataTypes GameDataType => GameDataTypes.RpcFlag;
             public byte CallId;
