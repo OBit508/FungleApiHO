@@ -4,6 +4,7 @@ using FungleApiHO.Extensions;
 using FungleApiHO.GameOptions;
 using FungleApiHO.GameOptions.Collections;
 using FungleApiHO.PluginLoading;
+using FungleApiHO.Roles;
 using FungleApiHO.Utilities;
 using System;
 using System.Collections.Generic;
@@ -41,7 +42,7 @@ namespace FungleApiHO.Teams
         /// <summary>
         /// Default role assigned to this team
         /// </summary>
-        public virtual RoleTypes DefaultRole { get; }
+        public abstract CustomRole DefaultRole { get; }
         public virtual bool KeepGameRunning => true;
         /// <summary>
         /// Determines whether friendly fire is enabled

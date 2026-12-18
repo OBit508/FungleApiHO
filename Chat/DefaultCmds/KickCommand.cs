@@ -16,7 +16,7 @@ namespace FungleApiHO.Chat.DefaultCmds
         {
             if (!AmongUsClient.Instance.AmHost) return;
 
-            if (!pc.GetComponent<PlayerHelper>().HasHostAuthority)
+            if (!pc.GetComponent<PlayerHelper>().Permissions.Contains("Host"))
             {
                 ChatManager.SendSystemMessage(pc, ChatTranslations.OnlyHostCmdMessage.GetString());
                 return;

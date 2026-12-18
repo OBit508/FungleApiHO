@@ -52,6 +52,7 @@
     <Compile Include="Chat\DefaultCmds\KickCommand.cs" />
     <Compile Include="Chat\DefaultCmds\ModsCommand.cs" />
     <Compile Include="Chat\DefaultCmds\NoclipCommand.cs" />
+    <Compile Include="Chat\DefaultCmds\SetRoleCommand.cs" />
     <Compile Include="Chat\DefaultCmds\SummonDummyCommand.cs" />
     <Compile Include="Chat\Patches\ChatControllerPatch.cs" />
     <Compile Include="Components\CustomRoleHolder.cs" />
@@ -103,10 +104,27 @@
     <Compile Include="PluginLoading\ModPluginManager.cs" />
     <Compile Include="Roles\CustomRole.cs" />
     <Compile Include="Roles\CustomRoleManager.cs" />
-    <Compile Include="Roles\Vanilla\CrewmateRole.cs" />
+    <Compile Include="Roles\Utilities\IntroHelpers.cs" />
+    <Compile Include="Roles\Networking\RpcConfigureRole.cs" />
+    <Compile Include="Roles\Patches\RoleManagerPatch.cs" />
+    <Compile Include="Roles\Vanilla\VCrewmateGhostRole.cs" />
+    <Compile Include="Roles\Vanilla\VCrewmateRole.cs" />
     <Compile Include="PlayerTags\BaseTag.cs" />
     <Compile Include="PlayerTags\HostTag.cs" />
     <Compile Include="PlayerTags\TagManager.cs" />
+    <Compile Include="Roles\Vanilla\VDetectiveRole.cs" />
+    <Compile Include="Roles\Vanilla\VEngineerRole.cs" />
+    <Compile Include="Roles\Vanilla\VGuardianAngelRole.cs" />
+    <Compile Include="Roles\Vanilla\VImpostorGhostRole.cs" />
+    <Compile Include="Roles\Vanilla\VImpostorRole.cs" />
+    <Compile Include="Roles\Vanilla\VJudgeRole.cs" />
+    <Compile Include="Roles\Vanilla\VNoisemakerRole.cs" />
+    <Compile Include="Roles\Vanilla\VPhantomRole.cs" />
+    <Compile Include="Roles\Vanilla\VScientistRole.cs" />
+    <Compile Include="Roles\Vanilla\VShapeshifterRole.cs" />
+    <Compile Include="Roles\Vanilla\VSpiritGuideRole.cs" />
+    <Compile Include="Roles\Vanilla\VTrackerRole.cs" />
+    <Compile Include="Roles\Vanilla\VViperRole.cs" />
     <Compile Include="Teams\CrewmateTeam.cs" />
     <Compile Include="Teams\ImpostorTeam.cs" />
     <Compile Include="Teams\ModdedTeam.cs" />
@@ -122,7 +140,7 @@
     <Compile Include="Utilities\PrefabUtils.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Assets\ChatTranslations\BrazilianPortuguese.json" />
+    <EmbeddedResource Include="Assets\ChatTranslations\BrazilianPortuguese.json" />
     <EmbeddedResource Include="Assets\FungleAssets\DefaultTags.json" />
   </ItemGroup>
   <ItemGroup>
@@ -139,8 +157,5 @@
 	<PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" Private="false" ExcludeAssets="runtime;native" />
     <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" />
     <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" PrivateAssets="all" ExcludeAssets="runtime" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Assets\ChatTranslations\" />
   </ItemGroup>
 </Project>

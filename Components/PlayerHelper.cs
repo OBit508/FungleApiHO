@@ -2,6 +2,7 @@
 using AmongUs.InnerNet.GameDataMessages;
 using BepInEx.Unity.IL2CPP.Utils.Collections;
 using FungleApiHO.Api.Rpcs;
+using FungleApiHO.Extensions;
 using FungleApiHO.Networking;
 using FungleApiHO.PlayerTags;
 using FungleApiHO.Utilities;
@@ -10,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
@@ -20,12 +22,10 @@ namespace FungleApiHO.Components
     {
         public bool ModdedPlayer;
         public string OriginalPlayerName;
-        public bool HasHostAuthority;
+        public List<string> Permissions = new List<string>();
         public bool UsingTag;
         public System.Collections.IEnumerator SetTag()
         {
-            OriginalPlayerName = player.Data.PlayerName;
-
             if (!AmongUsClient.Instance.AmHost) yield break;
 
             if (TagManager.PlTags.TryGetValue(player.FriendCode, out List<BaseTag> tags))
@@ -37,7 +37,6 @@ namespace FungleApiHO.Components
                     tags = t;
                 }
 
-                HasHostAuthority = tags.Any(t => t.Permissions.Contains("Host"));
                 if (!AmongUsClient.Instance.IsGameStarted)
                 {
                     string tag = string.Empty;
@@ -46,13 +45,14 @@ namespace FungleApiHO.Components
                     {
                         if (baseTag.ShowOnName)
                         {
-                            tag += (tags.First() == baseTag ? string.Empty : " ") + baseTag.Color.ToTextColor() + baseTag.Name.GetString();
+                            tag += (tags.First() == baseTag ? string.Empty : " ") + baseTag.Color.ToTag() + baseTag.Name.GetString();
                         }
+                        Permissions.AddRange(baseTag.Permissions.Where(p => !Permissions.Any(c => c == p)));
                     }
 
                     if (!string.IsNullOrEmpty(tag))
                     {
-                        tag = $"<size=65%>{tag}<color=white></size>";
+                        tag = $"<size=65%>{tag}<#ffffff></size>";
                         if (ModdedPlayer)
                         {
                             tag += $"\n{OriginalPlayerName}";

@@ -1,10 +1,15 @@
-﻿using BepInEx.Unity.IL2CPP.Utils.Collections;
+﻿using AmongUs.InnerNet.GameDataMessages;
+using BepInEx.Unity.IL2CPP.Utils.Collections;
 using Epic.OnlineServices.Presence;
 using FungleApiHO.Api;
 using FungleApiHO.Assets;
 using FungleApiHO.Assets.Late;
+using FungleApiHO.Chat;
+using FungleApiHO.Networking;
+using FungleApiHO.Utilities;
 using HarmonyLib;
 using Hazel;
+using InnerNet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -114,15 +119,14 @@ namespace FungleApiHO.Bots.Patches
                     }, delegate (PlayerBot bot)
                     {
                         HudManager.Instance.Chat.AddChat(bot.Player, string.Format(FungleTranslation.LobbyMessage.GetString(), FungleApiHOPlugin.Instance.ModVersion), true);
+                        bot.Player.PlayerId = PlayerControl.LocalPlayer.PlayerId;
                     });
                     BotManager.SystemBot.RemoveBeforeStart = true;
                     BotManager.SystemBot.RemoveBeforeMeeting = true;
                 }
-                else if (BotManager.SystemBot != null)
+                else
                 {
-                    MessageWriter messageWriter = AmongUsClient.Instance.StartRpcImmediately(BotManager.SystemBot.Player.NetId, 13, SendOption.Reliable, playerControl.OwnerId);
-                    messageWriter.Write(string.Format(FungleTranslation.LobbyMessage.GetString(), FungleApiHOPlugin.Instance.ModVersion));
-                    AmongUsClient.Instance.FinishRpcImmediately(messageWriter);
+                    ChatManager.SendSystemMessage(playerControl, string.Format(FungleTranslation.LobbyMessage.GetString(), FungleApiHOPlugin.Instance.ModVersion));
                 }
             }
         }

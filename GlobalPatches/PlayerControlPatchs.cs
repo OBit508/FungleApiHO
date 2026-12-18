@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UnityEngine;
 using static Rewired.ReInput;
 
 namespace FungleApiHO.GlobalPatches
@@ -26,6 +27,47 @@ namespace FungleApiHO.GlobalPatches
                 __instance.gameObject.AddComponent(type).SafeCast<PlayerComponent>().player = __instance;
             }
             __result = __instance.GetComponent<Components.PlayerHelper>().StartPlayer().WrapToIl2Cpp();
+            return false;
+        }
+        [HarmonyPatch(nameof(PlayerControl.CheckName))]
+        [HarmonyPrefix]
+        public static bool CheckNamePrefix(PlayerControl __instance, string playerName)
+        {
+            if (!__instance.Data)
+            {
+                Debug.LogWarning("CheckName was called while NetworkedPlayerInfo was null");
+                return false;
+            }
+            Il2CppSystem.Collections.Generic.List<NetworkedPlayerInfo> allPlayers = GameData.Instance.AllPlayers;
+            bool flag = allPlayers.Any<NetworkedPlayerInfo>((NetworkedPlayerInfo i) => i.PlayerId != __instance.PlayerId && i.PlayerName.Equals(playerName, StringComparison.OrdinalIgnoreCase));
+            if (flag)
+            {
+                for (int k = 1; k < 100; k++)
+                {
+                    string text = playerName + " " + k.ToString();
+                    flag = false;
+                    for (int j = 0; j < allPlayers.Count; j++)
+                    {
+                        if (allPlayers[j].PlayerId != __instance.PlayerId && allPlayers[j].PlayerName.Equals(text, StringComparison.OrdinalIgnoreCase))
+                        {
+                            flag = true;
+                            break;
+                        }
+                    }
+                    if (!flag)
+                    {
+                        playerName = text;
+                        break;
+                    }
+                }
+            }
+            __instance.GetComponent<Components.PlayerHelper>().OriginalPlayerName = playerName;
+            __instance.Data.PlayerName = $"<color=white>{playerName}";
+            __instance.Data.CensorNameAsync(new Action(delegate
+            {
+                __instance.RpcSetName(__instance.Data.PlayerName);
+            }));
+
             return false;
         }
         [HarmonyPatch(nameof(PlayerControl.CheckColor))]

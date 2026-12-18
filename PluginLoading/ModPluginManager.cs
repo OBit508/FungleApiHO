@@ -154,6 +154,11 @@ namespace FungleApiHO.PluginLoading
                 ModdedTeamManager.RegisterTeam(type, plugin);
                 return;
             }
+            else if (typeof(CustomRole).IsAssignableFrom(type))
+            {
+                CustomRoleManager.RegisterRole(type, plugin);
+                return;
+            }
             else if (typeof(PlayerComponent).IsAssignableFrom(type))
             {
                 registeredInIl2cpp = true;

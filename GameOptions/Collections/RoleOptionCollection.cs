@@ -11,36 +11,28 @@ namespace FungleApiHO.GameOptions.Collections
 {
     public class RoleOptionCollection : OptionCollection
     {
-        public ConfigEntry<byte> LocalRoleCount;
-        public byte NonHostRoleCount;
-
-        public ConfigEntry<byte> LocalRoleChance;
-        public byte NonHostRoleChance;
+        public ConfigEntry<byte> RoleCount;
+        public ConfigEntry<byte> RoleChance;
 
         public CustomRole Role;
 
         public void SetLocal(byte count, byte chance)
         {
-            LocalRoleCount.Value = count;
-            LocalRoleChance.Value = chance;
+            RoleCount.Value = count;
+            RoleChance.Value = chance;
         }
         public override void LoadOptions(ConfigFile configFile, string collectionId)
         {
-            LocalRoleCount = configFile.Bind(collectionId, "RoleCount", Role.DefaultCount);
-            LocalRoleChance = configFile.Bind(collectionId, "RoleChance", Role.DefaultChance);
+            RoleCount = configFile.Bind(collectionId, "RoleCount", Role.DefaultCount);
+            RoleChance = configFile.Bind(collectionId, "RoleChance", Role.DefaultChance);
             base.LoadOptions(configFile, collectionId);
         }
         public override void SetAsDefault(bool amHost)
         {
-            if (amHost && LocalRoleCount != null && LocalRoleChance != null)
+            if (amHost && RoleCount != null && RoleChance != null)
             {
-                LocalRoleCount.Value = Role.DefaultCount;
-                LocalRoleChance.Value = Role.DefaultChance;
-            }
-            else
-            {
-                NonHostRoleCount = Role.DefaultCount;
-                NonHostRoleChance = Role.DefaultChance;
+                RoleCount.Value = Role.DefaultCount;
+                RoleChance.Value = Role.DefaultChance;
             }
 
             base.SetAsDefault(amHost);

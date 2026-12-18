@@ -70,8 +70,8 @@ namespace FungleApiHO.GameOptions.Lobby
             option.transform.localPosition = new Vector3(-0.15f, yPos, -2f);
             option.titleText.text = customRole.RoleName.GetString();
             option.labelSprite.color = customRole.RoleColor;
-            option.countText.text = customRole.RoleOptions.LocalRoleCount.Value.ToString();
-            option.chanceText.text = customRole.RoleOptions.LocalRoleChance.Value.ToString();
+            option.countText.text = customRole.RoleOptions.RoleCount.Value.ToString();
+            option.chanceText.text = customRole.RoleOptions.RoleChance.Value.ToString();
             option.AdjustCountButtonsActiveState();
             option.AdjustChanceButtonsActiveState();
             if (customRole.RoleOptions.Options.Count > 0)

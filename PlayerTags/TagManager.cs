@@ -72,8 +72,10 @@ namespace FungleApiHO.PlayerTags
             public string FriendCode { get; set; }
             public string Tag { get; set; }
             public string Hex { get; set; }
+            public bool Show { get; set; }
             public override StringNames Name => TranslationManager.GetStringName(Tag);
             public override Color Color => HexToColor(Hex);
+            public override bool ShowOnName => Show;
             public override string[] Permissions { get; set; }
         }
     }

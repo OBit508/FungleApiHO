@@ -29,7 +29,11 @@ namespace FungleApiHO.Networking
 
             if (SceneManager.GetActiveScene().name != "FindAGame" && AmongUsClient.Instance.NetworkMode == NetworkModes.OnlineGame)
             {
-                __result += 25;
+                int r = __result % 50;
+                if (r < 25)
+                {
+                    __result += 25;
+                }
             }
         }
     }

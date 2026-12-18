@@ -1,11 +1,15 @@
 {
   "language": "pt-br",
 
+  "InvalidArgumentsError": "Argumentos inválidos.",
+  "NoPermissionError": "Você não tem permissão para usar este comando.",
   "SetColorMessage": "Sua cor foi alterada.",
   "InvalidColorMessage": "ID de cor inválido.",
   "NoclipMessage": "Noclip ativado (será desativado quando a partida começar).",
   "NoclipDisableMessage": "Você não pode desativar o noclip.",
+  "SetRoleMessage": "A próxima função de {0} será {1}.",
   "CmdDisabledMessage": "Este comando foi desativado pelo anfitrião.",
   "OnlyHostCmdMessage": "Somente o anfitrião pode usar este comando.",
-  "OnlyLobbyCmdMessage": "Este comando só pode ser usado no lobby."
+  "OnlyLobbyCmdMessage": "Este comando só pode ser usado no lobby.",
+  "HelpMessage": "<b>Lista de comandos:</b>\n<b>/ban {id}</b> bane um jogador (Anfitrião)\n<b>/kick {id}</b> expulsa um jogador (Anfitrião)\n<b>/color {id}</b> altera sua cor\n<b>/summonDummy</b> invoca um boneco (Anfitrião)\n<b>/noclip</b> permite atravessar paredes\n<b>/mods</b> mostra os mods carregados\n<b>/id</b> retorna os IDs dos jogadores\n<b>/help</b> mostra esta mensagem\n\n<b>Use /cmd no início dos comandos para evitar que sejam exibidos para os outros jogadores.\n(Ex: /cmd color 5)</b>"
 }

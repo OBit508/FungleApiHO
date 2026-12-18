@@ -41,14 +41,14 @@ namespace FungleApiHO.Bots
             if (!reused)
             {
                 info = UnityEngine.Object.Instantiate(GameData.Instance.PlayerInfoPrefab);
-                info.Init(pc, AmongUsClient.Instance.ClientId);
+                info.Init(pc, AmongUsClient.Instance.HostId);
                 info.Role = UnityEngine.Object.Instantiate(GameData.Instance.DefaultRole);
                 info.Role.Initialize(pc);
                 GameData.Instance.AllPlayers.Add(info);
             }
             else
             {
-                info.Init(pc, AmongUsClient.Instance.ClientId); 
+                info.Init(pc, AmongUsClient.Instance.HostId); 
                 info.Disconnected = false;
                 if (!info.Role) info.Role = UnityEngine.Object.Instantiate(GameData.Instance.DefaultRole);
             }
@@ -66,7 +66,7 @@ namespace FungleApiHO.Bots
 
             if (!reused) AmongUsClient.Instance.Spawn(info, -2, SpawnFlags.None);
             AmongUsClient.Instance.Spawn(pc, -2, SpawnFlags.None);
-            info.MarkDirty(); 
+            info.MarkDirty();
             info.RpcSetTasks(new byte[0]);
             pc.NetTransform.RpcSnapTo(position ?? Vector2.zero);
 

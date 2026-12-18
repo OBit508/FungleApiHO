@@ -1,5 +1,7 @@
 ﻿using AmongUs.GameOptions;
 using FungleApiHO.Api;
+using FungleApiHO.Roles;
+using FungleApiHO.Roles.Vanilla;
 using FungleApiHO.Utilities;
 using System;
 using System.Collections.Generic;
@@ -50,7 +52,7 @@ namespace FungleApiHO.Teams
             }
             return categoryHeaderRoleVariant;
         }
-        public override RoleTypes DefaultRole => RoleTypes.Impostor;
+        public override CustomRole DefaultRole => CustomRoleManager.GetRole<VImpostorRole>();
         public override byte DefaultPriority => 10;
     }
 }

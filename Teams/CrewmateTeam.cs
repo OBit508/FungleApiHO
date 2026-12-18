@@ -1,4 +1,6 @@
 ﻿using FungleApiHO.Api;
+using FungleApiHO.Roles;
+using FungleApiHO.Roles.Vanilla;
 using FungleApiHO.Utilities;
 using System;
 using System.Collections.Generic;
@@ -19,6 +21,7 @@ namespace FungleApiHO.Teams
         public override void CallGameOver(GameManager gameManager) => gameManager.RpcEndGame(GameOverReason.CrewmatesByTask, false);
         public override byte DefaultCount => byte.MaxValue;
         public override bool HideInLobby => true;
+        public override CustomRole DefaultRole => CustomRoleManager.GetRole<VCrewmateRole>();
         public override void BeginIntro(IntroCutscene introCutscene)
         {
             base.BeginIntro(introCutscene);
