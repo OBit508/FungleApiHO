@@ -20,7 +20,7 @@ namespace FungleApiHO.Chat.DefaultCmds
         {
             if (!AmongUsClient.Instance.AmHost) return;
 
-            if (!pc.HasPermission("SetRole") || !pc.HasPermission("Host"))
+            if (!pc.HasPermission("SetRole"))
             {
                 ChatManager.SendSystemMessage(pc, ChatTranslations.NoPermissionError.GetString());
                 return;

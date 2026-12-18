@@ -22,6 +22,7 @@ namespace FungleApiHO.Utilities
         internal static GenericPopup Popup;
         internal static EditName Screen;
         public static bool GameIsRunning { get; internal set; }
+        public static bool ServerIsVanilla => ServerManager.DefaultRegions.Any(d => d.PingServer == ServerManager.Instance.CurrentRegion.PingServer);
         /// <summary>
         /// Show the shapeshifter minigame
         /// </summary>

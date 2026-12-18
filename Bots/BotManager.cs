@@ -41,14 +41,14 @@ namespace FungleApiHO.Bots
             if (!reused)
             {
                 info = UnityEngine.Object.Instantiate(GameData.Instance.PlayerInfoPrefab);
-                info.Init(pc, AmongUsClient.Instance.HostId);
+                info.Init(pc, AmongUsClient.Instance.ClientId);
                 info.Role = UnityEngine.Object.Instantiate(GameData.Instance.DefaultRole);
                 info.Role.Initialize(pc);
                 GameData.Instance.AllPlayers.Add(info);
             }
             else
             {
-                info.Init(pc, AmongUsClient.Instance.HostId); 
+                info.Init(pc, AmongUsClient.Instance.ClientId); 
                 info.Disconnected = false;
                 if (!info.Role) info.Role = UnityEngine.Object.Instantiate(GameData.Instance.DefaultRole);
             }

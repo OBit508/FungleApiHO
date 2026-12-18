@@ -109,17 +109,19 @@ namespace FungleApiHO.Bots.Patches
                 {
                     if (BotManager.SystemBot != null) yield break;
 
-                    yield return new WaitForSeconds(1);
-
-                    BotManager.SystemBot = BotManager.CreateBot(BotManager.SystemBotName, new UnityEngine.Vector2(0, 3.5f), false, delegate (NetworkedPlayerInfo.PlayerOutfit playerOutfit)
+                    if (Helpers.ServerIsVanilla)
+                    {
+                        ChatManager.SendSystemMessage(playerControl, string.Format(FungleTranslation.LobbyMessage.GetString(), FungleApiHOPlugin.Instance.ModVersion));
+                        yield break;
+                    }
+                    BotManager.SystemBot = BotManager.CreateBot(BotManager.SystemBotName, new Vector2(0, 3.5f), false, delegate (NetworkedPlayerInfo.PlayerOutfit playerOutfit)
                     {
                         playerOutfit.ColorId = 15;
                         playerOutfit.HatId = "hat_wallcap";
                         playerOutfit.SkinId = "skin_Wall";
                     }, delegate (PlayerBot bot)
                     {
-                        HudManager.Instance.Chat.AddChat(bot.Player, string.Format(FungleTranslation.LobbyMessage.GetString(), FungleApiHOPlugin.Instance.ModVersion), true);
-                        bot.Player.PlayerId = PlayerControl.LocalPlayer.PlayerId;
+                        ChatManager.SendSystemMessage(playerControl, string.Format(FungleTranslation.LobbyMessage.GetString(), FungleApiHOPlugin.Instance.ModVersion));
                     });
                     BotManager.SystemBot.RemoveBeforeStart = true;
                     BotManager.SystemBot.RemoveBeforeMeeting = true;

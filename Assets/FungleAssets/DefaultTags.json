@@ -7,8 +7,8 @@
   },
   {
     "FriendCode": "mannedauto#3136",
-    "Name": "YouTuber",
-    "Color": "#ff0000",
+    "Tag": "YouTuber",
+    "Hex": "#ff0000",
     "Permissions": [
       "Host-SetRole"
     ]
