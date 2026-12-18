@@ -110,7 +110,6 @@
     <Compile Include="Roles\Vanilla\VCrewmateGhostRole.cs" />
     <Compile Include="Roles\Vanilla\VCrewmateRole.cs" />
     <Compile Include="PlayerTags\BaseTag.cs" />
-    <Compile Include="PlayerTags\HostTag.cs" />
     <Compile Include="PlayerTags\TagManager.cs" />
     <Compile Include="Roles\Vanilla\VDetectiveRole.cs" />
     <Compile Include="Roles\Vanilla\VEngineerRole.cs" />

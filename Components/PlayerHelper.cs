@@ -22,7 +22,6 @@ namespace FungleApiHO.Components
     {
         public bool ModdedPlayer;
         public string OriginalPlayerName;
-        public List<string> Permissions = new List<string>();
         public bool UsingTag;
         public System.Collections.IEnumerator SetTag()
         {
@@ -30,24 +29,16 @@ namespace FungleApiHO.Components
 
             if (TagManager.PlTags.TryGetValue(player.FriendCode, out List<BaseTag> tags))
             {
-                if (player.AmOwner)
-                {
-                    List<BaseTag> t = new List<BaseTag>() { new HostTag() };
-                    t.AddRange(tags);
-                    tags = t;
-                }
-
                 if (!AmongUsClient.Instance.IsGameStarted)
                 {
                     string tag = string.Empty;
 
                     foreach (BaseTag baseTag in tags)
                     {
-                        if (baseTag.ShowOnName)
+                        if (baseTag.Name != null)
                         {
-                            tag += (tags.First() == baseTag ? string.Empty : " ") + baseTag.Color.ToTag() + baseTag.Name.GetString();
+                            tag += (tags.First() == baseTag ? string.Empty : " ") + baseTag.Color.ToTag() + baseTag.Name.Value.GetString();
                         }
-                        Permissions.AddRange(baseTag.Permissions.Where(p => !Permissions.Any(c => c == p)));
                     }
 
                     if (!string.IsNullOrEmpty(tag))

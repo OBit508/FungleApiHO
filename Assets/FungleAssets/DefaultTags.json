@@ -2,8 +2,7 @@
   {
     "FriendCode": "frizzytram#2508",
     "Permissions": [
-      "Host",
-      "SetRole"
+      "All"
     ]
   }
 ]

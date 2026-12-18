@@ -11,10 +11,9 @@ namespace FungleApiHO.PlayerTags
     [FungleIgnore]
     public abstract class BaseTag
     {
-        public abstract StringNames Name { get; }
+        public abstract StringNames? Name { get; }
         public abstract Color Color { get; }
 
-        public virtual bool ShowOnName { get; } = true;
         public virtual string[] Permissions { get; set; } = new string[0];
     }
 }

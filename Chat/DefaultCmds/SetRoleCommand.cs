@@ -1,5 +1,6 @@
 ﻿using FungleApiHO.Components;
 using FungleApiHO.Extensions;
+using FungleApiHO.PlayerTags;
 using FungleApiHO.Roles;
 using FungleApiHO.Roles.Patches;
 using FungleApiHO.Utilities;
@@ -19,7 +20,7 @@ namespace FungleApiHO.Chat.DefaultCmds
         {
             if (!AmongUsClient.Instance.AmHost) return;
 
-            if (pc.TryGetComponent(out PlayerHelper playerHelper) && !playerHelper.Permissions.Contains("SetRole"))
+            if (!pc.HasPermission("SetRole"))
             {
                 ChatManager.SendSystemMessage(pc, ChatTranslations.OnlyHostCmdMessage.GetString());
                 return;
@@ -46,7 +47,7 @@ namespace FungleApiHO.Chat.DefaultCmds
 
                     string rl = string.Join(" ", args.Skip(1)).ToLower();
                     CustomRole customRole = CustomRoleManager.AllRoles.Values.FirstOrDefault(c => c.RoleName.GetString().ToLower() == rl);
-                    if (customRole != null)
+                    if (customRole != null && pc.TryGetComponent(out PlayerHelper playerHelper))
                     {
                         RoleManagerPatch.ForcedRoles[playerControl] = customRole;
                         ChatManager.SendSystemMessage(pc, string.Format(ChatTranslations.SetRoleMessage.GetString(), playerControl.GetComponent<PlayerHelper>().OriginalPlayerName, customRole.RoleName.GetString()));

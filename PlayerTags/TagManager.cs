@@ -37,6 +37,22 @@ namespace FungleApiHO.PlayerTags
         {
             AddFriendCode(code, typeof(T));
         }
+        public static bool HasPermission(string friendCode, params string[] pr)
+        {
+            if (pr.Contains("Host") && friendCode == EOSManager.Instance.FriendCode && AmongUsClient.Instance.AmHost) return true;
+
+            if (PlTags.TryGetValue(friendCode, out List<BaseTag> b))
+            {
+                return b.Any(p => p.Permissions.Contains("All") || p.Permissions.Any(c => pr.Contains(c)));
+            }
+            return false;
+        }
+        public static bool HasPermission(this PlayerControl playerControl, params string[] pr)
+        {
+            if (string.IsNullOrEmpty(playerControl.FriendCode)) return false;
+
+            return HasPermission(playerControl.FriendCode, pr);
+        }
         internal static Color HexToColor(string hex)
         {
             if (ColorUtility.TryParseHtmlString(hex, out Color color))
@@ -95,10 +111,8 @@ namespace FungleApiHO.PlayerTags
             public string FriendCode { get; set; }
             public string Tag { get; set; }
             public string Hex { get; set; }
-            public bool Show { get; set; }
-            public override StringNames Name => TranslationManager.GetStringName(Tag);
+            public override StringNames? Name => Tag != null ? TranslationManager.GetStringName(Tag) : null;
             public override Color Color => HexToColor(Hex);
-            public override bool ShowOnName => Show;
             public override string[] Permissions { get; set; }
         }
     }

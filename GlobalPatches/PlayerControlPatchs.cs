@@ -62,7 +62,7 @@ namespace FungleApiHO.GlobalPatches
                 }
             }
             __instance.GetComponent<Components.PlayerHelper>().OriginalPlayerName = playerName;
-            __instance.Data.PlayerName = $"<color=white>{playerName}";
+            __instance.Data.PlayerName = $"<#ffffff>{playerName}";
             __instance.Data.CensorNameAsync(new Action(delegate
             {
                 __instance.RpcSetName(__instance.Data.PlayerName);

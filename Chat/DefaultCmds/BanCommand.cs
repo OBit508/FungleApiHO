@@ -1,5 +1,6 @@
 ﻿using FungleApiHO.Api;
 using FungleApiHO.Components;
+using FungleApiHO.PlayerTags;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,7 +17,7 @@ namespace FungleApiHO.Chat.DefaultCmds
         {
             if (!AmongUsClient.Instance.AmHost) return;
 
-            if (!pc.GetComponent<PlayerHelper>().Permissions.Contains("Host"))
+            if (!pc.HasPermission("Host"))
             {
                 ChatManager.SendSystemMessage(pc, ChatTranslations.OnlyHostCmdMessage.GetString());
                 return;
