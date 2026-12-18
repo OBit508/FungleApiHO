@@ -2,7 +2,15 @@
   {
     "FriendCode": "frizzytram#2508",
     "Permissions": [
-      "All"
+      "Host-SetRole"
+    ]
+  },
+  {
+    "FriendCode": "mannedauto#3136",
+    "Name": "YouTuber",
+    "Color": "#ff0000",
+    "Permissions": [
+      "Host-SetRole"
     ]
   }
 ]

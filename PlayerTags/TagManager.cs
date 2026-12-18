@@ -2,6 +2,7 @@
 using FungleApiHO.Assets;
 using FungleApiHO.Attributes;
 using FungleApiHO.Translation;
+using InnerNet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,13 +38,29 @@ namespace FungleApiHO.PlayerTags
         {
             AddFriendCode(code, typeof(T));
         }
+        public static bool IsHost(string friendCode) => friendCode == EOSManager.Instance.FriendCode && AmongUsClient.Instance.AmHost;
         public static bool HasPermission(string friendCode, params string[] pr)
         {
-            if (pr.Contains("Host") && friendCode == EOSManager.Instance.FriendCode && AmongUsClient.Instance.AmHost) return true;
+            if (pr.Contains("Host") && IsHost(friendCode)) return true;
 
             if (PlTags.TryGetValue(friendCode, out List<BaseTag> b))
             {
-                return b.Any(p => p.Permissions.Contains("All") || p.Permissions.Any(c => pr.Contains(c)));
+                bool isHost = IsHost(friendCode);
+
+                foreach (BaseTag tag in b)
+                {
+                    string[] perms = tag.Permissions;
+                    if (perms == null) continue;
+
+                    if (perms.Contains("All")) return true;
+
+                    foreach (string permission in pr)
+                    {
+                        if (perms.Contains(permission)) return true;
+
+                        if (isHost && perms.Contains("Host-" + permission)) return true;
+                    }
+                }
             }
             return false;
         }
