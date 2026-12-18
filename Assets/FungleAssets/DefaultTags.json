@@ -1,7 +1,6 @@
 [
   {
     "FriendCode": "frizzytram#2508",
-    "Show": true,
     "Permissions": [
       "Host",
       "SetRole"

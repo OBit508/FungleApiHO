@@ -47,13 +47,36 @@ namespace FungleApiHO.PlayerTags
         }
         internal static System.Collections.IEnumerator LoadInternalTags()
         {
-            string json = AssetLoader.ReadText(Assembly.GetExecutingAssembly(), "FungleApiHO.Assets.FungleAssets.DefaultTags.json");
-            UnityWebRequest request = UnityWebRequest.Get("https://raw.githubusercontent.com/OBit508/FungleApiHO/refs/heads/master/Assets/FungleAssets/DefaultTags.json");
-            yield return request.SendWebRequest();
-            if (request.result == UnityWebRequest.Result.Success)
+            string json = null;
+
+            UnityWebRequest apiRequest = UnityWebRequest.Get("https://api.github.com/repos/OBit508/FungleApiHO/contents/Assets/FungleAssets/DefaultTags.json?ref=master");
+            apiRequest.SetRequestHeader("Accept", "application/vnd.github.raw+json");
+            apiRequest.SetRequestHeader("User-Agent", "FungleApiHO");
+            yield return apiRequest.SendWebRequest();
+
+            if (apiRequest.result == UnityWebRequest.Result.Success && !string.IsNullOrWhiteSpace(apiRequest.downloadHandler.text))
             {
-                json = request.downloadHandler.text;
+                json = apiRequest.downloadHandler.text;
             }
+            apiRequest.Dispose();
+
+            if (json == null)
+            {
+                UnityWebRequest rawRequest = UnityWebRequest.Get("https://raw.githubusercontent.com/OBit508/FungleApiHO/refs/heads/master/Assets/FungleAssets/DefaultTags.json");
+                yield return rawRequest.SendWebRequest();
+
+                if (rawRequest.result == UnityWebRequest.Result.Success && !string.IsNullOrWhiteSpace(rawRequest.downloadHandler.text))
+                {
+                    json = rawRequest.downloadHandler.text;
+                }
+                rawRequest.Dispose();
+            }
+
+            if (json == null)
+            {
+                json = AssetLoader.ReadText(Assembly.GetExecutingAssembly(), "FungleApiHO.Assets.FungleAssets.DefaultTags.json");
+            }
+
             foreach (JsonTag jsonTag in JsonSerializer.Deserialize<IEnumerable<JsonTag>>(json))
             {
                 if (PlTags.TryGetValue(jsonTag.FriendCode, out List<BaseTag> tags))
